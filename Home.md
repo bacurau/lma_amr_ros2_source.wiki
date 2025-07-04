@@ -8,5 +8,23 @@ There are 3 repositories in total for this project.
 * https://github.com/bacurau/lma_amr_ros2_embedded: embedded code related to the stm32 board.
 * https://github.com/bacurau/lma_amr_ros2_docker_environment#: code for docker implementation. Enabling easier replication of the robot system in another computer. 
  
+
+## How it was developed
  
+A branch called core was created with the core elements of the software. In this case, the sub modules responsible for creating a bridge between the sensors drivers and ros2. See the image below.
+
+![core](https://github.com/user-attachments/assets/df682a09-98e4-4b1b-9fb8-f246159aab3b)
+
+Currently, we are using https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client/tree/main as a sub module for the IMU sensor and 
+https://github.com/SICKAG/sick_scan_xd as a sub module for the Lidar sensor.
+
+The idea is to have a branch with only the most basic functionalities and build everything else on top of it.
+This can be made clear looking at the picture of _Source_.
  
+![source](https://github.com/user-attachments/assets/bf2430bb-c19f-418e-8f17-3b0fc36715c3)
+
+
+
+
+
+
