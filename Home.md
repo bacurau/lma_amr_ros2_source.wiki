@@ -1,6 +1,6 @@
 # Welcome to the lma_amr_ros2_source wiki!
 
-This repository provides an overview of the code structure for the autonomous mobile robot (amr) developed in the Laboratory of Autonomous Mobility. In portuguese, _Laboratório de Mobilidade Autônoma_ (lma).
+This repository provides an overview of the code structure for the autonomous mobile robot (amr) developed in the Laboratory of Autonomous Mobility. In portuguese, _Laboratório de Mobilidade Autônoma_ (LMA).
 
 There are 3 repositories in total for this project.
 
