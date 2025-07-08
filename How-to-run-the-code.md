@@ -9,13 +9,14 @@ Most common solution:
 
 1. Check if your user is in the dialout group. This command shows all groups the user belongs to.
 
+```bash
+groups $USER
+```
+
 > [!NOTE]
 > The variable $USER can be empty, so you should run the command `echo $USER` in the terminal
 > to check if the variable is not empty.
 
-```bash
-groups $USER
-```
      
 2. If not, add your user to it.
 
