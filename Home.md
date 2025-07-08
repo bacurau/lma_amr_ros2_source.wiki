@@ -15,18 +15,19 @@ We are developing a slow autonomous mobile vehicle using ros2.
 
 ## How it is being developed
  
-A branch called core was created with the basic elements of the software. In this case, the sub modules responsible for creating a bridge between the sensors drivers and ros2. See the image below.
+A branch called core was created with the basic elements of the software. In this case, the sub modules responsible for creating a bridge between the sensors drivers and ros2 and **basic functionalities to be determined**. See the image below.
 
-![core](https://github.com/user-attachments/assets/df682a09-98e4-4b1b-9fb8-f246159aab3b)
+![core](https://github.com/user-attachments/assets/c0f7b126-b67a-4b52-b9b0-9d7bbd95c2b3)
+
+
 
 Currently, we are using https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client/tree/main as a sub module for the IMU sensor and 
 https://github.com/SICKAG/sick_scan_xd as a sub module for the Lidar sensor.
 
 The idea is to have a branch with only the most basic functionalities and build everything else on top of it.
-This can be made clear looking at the picture of _Source_, in which all new functionalities depend on some way or another of the _core_.
+This can be made clear looking at the picture of _Source_, in which all new branchs depend on some way or another of the _core_.
  
-![source](https://github.com/user-attachments/assets/bf2430bb-c19f-418e-8f17-3b0fc36715c3)
-
+![source](https://github.com/user-attachments/assets/70a33136-507f-4b85-a6b0-b846f967949b)
 
 
 
