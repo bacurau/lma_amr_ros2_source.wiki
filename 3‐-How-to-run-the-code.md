@@ -53,6 +53,11 @@ colcon build
 ros2 launch launch_file.py  (need to put correct launch file name)
 ```
 
+This image shows a simplified version of the sequence you should have followed.
+<img width="1856" height="538" alt="image" src="https://github.com/user-attachments/assets/dd072728-22aa-40d2-a2fa-aad08c4a7fb0" />
+
+
+
 ### Troubleshooting: ST-LINK Not Found in STM32CubeIDE
 
 If you encounter the following error when attempting to flash firmware using **STM32CubeIDE**:
