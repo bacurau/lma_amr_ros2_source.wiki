@@ -33,7 +33,7 @@ sudo reboot
 ## Executing the code
 
 > [!WARNING]
-> You should be inside a docker container before building and running the code. See [2- Accessing docker](2--Accessing-docker).
+> You should be inside a docker container before building and running the code. See [2- Accessing docker](https://github.com/bacurau/lma_amr_ros2_source/wiki/2%E2%80%90-Accessing-docker).
 
 1. Builds the code.
 
