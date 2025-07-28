@@ -32,6 +32,9 @@ sudo reboot
 
 ## Executing the code
 
+> [!WARNING]
+> You should be inside a docker container before building and running the code.
+
 1. Builds the code.
 
 ``` bash
