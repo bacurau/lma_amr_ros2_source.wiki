@@ -1,0 +1,1 @@
+This page explains how new things should be added to the project.
