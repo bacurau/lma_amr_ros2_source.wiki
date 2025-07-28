@@ -57,8 +57,4 @@ The user can access the robot using Anydesk, allowing the user to use a graphica
 
 > [!WARNING]
 > Every type of access (ssh or Anydesk) needs the laptop's password. At this point in time, the ip, anydesk address and laptop password will not be written here, as this is sensible information. Future discussions might overturn this decision. 
-
-
-
-
  
