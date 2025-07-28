@@ -33,7 +33,7 @@ sudo reboot
 ## Executing the code
 
 > [!WARNING]
-> You should be inside a docker container before building and running the code.
+> You should be inside a docker container before building and running the code. See [2- Accessing docker](2--Accessing-docker).
 
 1. Builds the code.
 
