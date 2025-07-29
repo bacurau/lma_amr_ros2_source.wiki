@@ -1,5 +1,3 @@
-## Backups
-
 There is an older version of the project, with the robot named Scooby.
 For the Scooby robot, there are 3 backups:
 
