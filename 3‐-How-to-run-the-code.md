@@ -54,7 +54,7 @@ ros2 launch launch_file.py  (need to put correct launch file name)
 ```
 
 This image shows a simplified version of the sequence you should have followed.
-<img width="1856" height="538" alt="image" src="https://github.com/user-attachments/assets/dd072728-22aa-40d2-a2fa-aad08c4a7fb0" />
+<img width="1668" height="509" alt="image" src="https://github.com/user-attachments/assets/3f13c144-4876-424b-8060-3adf2ad9903d" />
 
 
 
