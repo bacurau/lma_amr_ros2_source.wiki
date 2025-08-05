@@ -1,5 +1,7 @@
 # 📘 Documentation
 
+- ## [Home](Home)
+
 - ## Getting Started
      1. ### [Accessing the Robot](Accessing-the-robot)
      2. ### [Setting up Docker](Setting-up-docker)
