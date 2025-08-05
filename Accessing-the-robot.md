@@ -1,4 +1,4 @@
-# 1- Accessing the robot
+# Accessing the robot
 
 
 ## SSH
