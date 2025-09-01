@@ -4,9 +4,24 @@
 ## SSH
 
 ### First time users
+The ssh access was setup using tailscale. The link [https://tailscale.com/kb/1017/install](https://tailscale.com/kb/1017/install) explains how the setup was done. Basically, a Tailscale network (known as a tailnet) was created and then other devices were added. This allows only permitted devices to access the computer using ssh.
 
-The ssh access was setup using tailscale. The link [https://tailscale.com/kb/1017/install](https://tailscale.com/kb/1017/install) explains how the setup was done. Basically, a Tailscale network (known as a tailnet) was created and then other devices were added. This allows only permitted devices to access the computer using ssh. 
+Follow this steps for your first access:
+1. Access Taiscale website to check how to create an account and download Tailscale.
+2. You have to connect you computer to Tailscale, in linux terminal this is 
 
+```
+tailscale up
+tailscale login
+```
+The command might change, so if you have any questions, just check the Tailscale documentation.
+
+3. Ask someone with access to the email robo.lma.unicamp@gmail.com $$\color{red}(Change \ to \ website \ e-mail?)$$ to send you an tailscale invite.
+
+> [!NOTE]
+> For the one sending the invite, you have to login to tailscale using the robot account and then share the access. In the website, find the page where it shows all your machines, find the robot machine (for example: lma-amr) and share its access.
+
+4. After accepting the invite, you can access the machine with ``ssh``.
 ### Accessing via terminal
 
 1. In a linux terminal type the following command:
