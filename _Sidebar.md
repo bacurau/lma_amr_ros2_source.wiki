@@ -9,7 +9,7 @@
 
 - ## [How to add new things](How-to-add-new-things)
 
-- ## [AMR Sensors ‐ ROS 2 Driver Integration](AMR-Sensors‐--ROS-2-Driver-Integration)
+- ## [AMR Sensors ‐ ROS 2 Driver Integration](AMR-Sensors‐-ROS-2-Driver-Integration)
 
 
 - ## [Backups](Backups)
