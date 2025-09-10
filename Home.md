@@ -4,10 +4,9 @@ This repository provides an overview of the code structure for the Autonomous Mo
 
 There are 3 repositories in total for this project.
 
-* https://github.com/bacurau/lma_amr_ros2_source: $$\textcolor{red}{has \ the \ main \ code \ for \ the \ project \ (this \ repository)\   and \ is \ where \ all \ the \ new \ robot \ functionalities \ will \ be \ implemented \.}$$
-This is the repository with all the ros2 code.
-* https://github.com/bacurau/lma_amr_ros2_embedded: embedded code related to the stm32 board.
-* https://github.com/bacurau/lma_amr_ros2_docker_environment#: code for docker implementation. Enabling easier replication of the robot system in another computer. 
+* https://github.com/bacurau/lma_amr_ros2_source: has the ros2 code and it's the repository of the wiki you are currently reading.
+* https://github.com/bacurau/lma_amr_ros2_embedded: has the embedded code related to the stm32 board.
+* https://github.com/bacurau/lma_amr_ros2_docker_environment#: has the code for the docker implementation. Enabling easier replication of the robot system in another computer. 
  
 
 ## What is this project?
