@@ -32,12 +32,8 @@ This can be made clear looking at the picture of _Source_, in which all new bran
 
 To proper understand how to use this project you should read the following pages in order:
 
-[1- How to access the robot](https://github.com/bacurau/lma_amr_ros2_source/wiki/1%E2%80%90-How-to-access-the-robot)
+[1- How to access the robot](Accessing-the-robot)
 
-[2‐ Accessing docker](https://github.com/bacurau/lma_amr_ros2_source/wiki/2%E2%80%90-Accessing-docker)
+[2‐ Accessing docker](Setting-up-docker)
 
-[3‐ How to run the code](https://github.com/bacurau/lma_amr_ros2_source/wiki/3%E2%80%90-How-to-run-the-code)
-
-[4‐ How to add new things](https://github.com/bacurau/lma_amr_ros2_source/wiki/4%E2%80%90-How-to-add-new-things)
-
-
+[3‐ How to run the code](How-to-run-the-code)
