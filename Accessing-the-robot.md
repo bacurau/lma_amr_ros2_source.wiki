@@ -16,7 +16,7 @@ tailscale login
 ```
 The command might change, so if you have any questions, just check the Tailscale documentation.
 
-3. Ask someone with access to the email robo.lma.unicamp@gmail.com $$\color{red}(Change \ to \ website \ e-mail?)$$ to send you an tailscale invite.
+3. Ask someone with access to the email robo.lma.unicamp@gmail.com to send you an tailscale invite.
 
 > [!NOTE]
 > For the one sending the invite, you have to login to tailscale using the robot account and then share the access. In the website, find the page where it shows all your machines, find the robot machine (for example: lma-amr) and share its access.
