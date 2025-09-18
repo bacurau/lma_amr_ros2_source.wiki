@@ -8,6 +8,9 @@ There are 3 repositories in total for this project.
 * https://github.com/bacurau/lma_amr_ros2_embedded: has the embedded code related to the stm32 board.
 * https://github.com/bacurau/lma_amr_ros2_docker_environment#: has the code for the docker implementation. Enabling easier replication of the robot system in another computer. 
  
+> [!IMPORTANT]  
+> Clone the lma_amr_ros2_source repository as a submodule inside of lma_amr_ros2_docker_environment, the full explanation can be found in the lma_amr_ros2_docker_environment repository.
+
 
 ## What is this project?
 We are developing a slow autonomous mobile vehicle using ros2.
