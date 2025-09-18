@@ -32,8 +32,8 @@ This can be made clear looking at the picture of _Source_, in which all new bran
 
 To proper understand how to use this project you should read the following pages in order:
 
-[1- How to access the robot](Accessing-the-robot)
+[1- Accessing the robot](Accessing-the-robot)
 
-[2‐ Accessing docker](Setting-up-docker)
+[2‐ Setting up docker](Setting-up-docker)
 
 [3‐ How to run the code](How-to-run-the-code)
