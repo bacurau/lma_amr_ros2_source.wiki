@@ -28,6 +28,10 @@ This can be made clear looking at the picture of _Source_, in which all new bran
 ![source](https://github.com/user-attachments/assets/70a33136-507f-4b85-a6b0-b846f967949b)
 
 
+## Current structure
+
+<img width="980" height="840" alt="amr_diagram" src="https://github.com/user-attachments/assets/54268e2b-4e6a-4633-9400-9572ed6d919e" />
+
 ## How to navigate this wiki
 
 To proper understand how to use this project you should read the following pages in order:
