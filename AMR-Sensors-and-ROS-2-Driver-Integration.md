@@ -5,7 +5,7 @@ This module handles integration and configuration of LiDAR and IMU sensors for a
 ## 📦 Included Drivers
 
 - **SICK LiDAR**: via [`sick_scan_xd`](https://github.com/SICKAG/sick_scan_xd)
-- **XSENS IMU**
+- **XSENS IMU**: via [`xsens`](https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client)
 
 ---
 
