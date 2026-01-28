@@ -9,21 +9,21 @@ This page is responsible for listing all the ros2 topics for this project.
 | /cmd_vel                    |            |              |               |         |
 | /diagnostic_array           |            |              |               |         |
 | /diagnostics                |            |              |               |         |
-| /filter/euler               |            |              |               |         |
-| /filter/free_acceleration   |            |              |               |         |
-| /filter/positionlla         |            |              |               |         |
-| /filter/quaternion          |            |              |               |         |
-| /filter/twist               |            |              |               |         |
-| /filter/velocity            |            |              |               |         |
-| /gnss                       |            |              |               |         |
-| /gnss_pose                  |            |              |               |         |
-| /imu                        |            |              |               |         |
-| /imu/acceleration           |            |              |               |         |
-| /imu/angular_velocity       |            |              |               |         |
-| /imu/data                   |            |              |               |         |
-| /imu/mag                    |            |              |               |         |
-| /imu/time_ref               |            |              |               |         |
-| /imu/utctime                |            |              |               |         |
+| /filter/euler               |   XSENS IMU sensor         |              |               |   |
+| /filter/free_acceleration   |   XSENS IMU sensor         |              |               |         |
+| /filter/positionlla         |   XSENS IMU sensor         |              |               |         |
+| /filter/quaternion          |   XSENS IMU sensor         |              |               |         |
+| /filter/twist               |   XSENS IMU sensor         |              |               |         |
+| /filter/velocity            |   XSENS IMU sensor         |              |               |         |
+| /gnss                       |   XSENS IMU sensor         |              |               |         |
+| /gnss_pose                  |   XSENS IMU sensor         |              |               |         |
+| /imu                        |   ????         |              |               |         |
+| /imu/acceleration           |   XSENS IMU sensor         |              |               |         |
+| /imu/angular_velocity       |   XSENS IMU sensor         |              |               |         |
+| /imu/data                   |   XSENS IMU sensor         |              |               |         |
+| /imu/mag                    |   XSENS IMU sensor         |              |               |         |
+| /imu/time_ref               |   XSENS IMU sensor         |              |               |         |
+| /imu/utctime                |   XSENS IMU sensor         |              |               |         |
 | /joint_states               |            |              |               |         |
 | /nmea                       |            |              |               |         |
 | /odom                       |            |              |               |         |
