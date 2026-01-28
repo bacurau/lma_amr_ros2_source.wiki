@@ -1,5 +1,3 @@
-# Description of how to run the code
-
 ## For first time users
 
 When running the code for the first time, the IMU sub module can return the following error: _No MTi device found_. This happens because your user does not have permission to read and write in the IMU port.
