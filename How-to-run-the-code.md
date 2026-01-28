@@ -66,8 +66,8 @@ ros2 topic list # to see the current topics.
 
 
 This image shows a simplified version of the sequence you should have followed.
-<img width="1668" height="509" alt="image" src="https://github.com/user-attachments/assets/3f13c144-4876-424b-8060-3adf2ad9903d" />
 
+<img width="1087" height="525" alt="fluxo_de_configuracao_e_execucao" src="https://github.com/user-attachments/assets/8b143ef8-d1e5-4f5a-96b0-7a740031f9e1" />
 
 
 ### Troubleshooting: ST-LINK Not Found in STM32CubeIDE
