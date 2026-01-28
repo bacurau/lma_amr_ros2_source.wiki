@@ -33,25 +33,39 @@ sudo reboot
 ## Executing the code
 
 > [!WARNING]
-> You should be inside a docker container before building and running the code. See [2- Accessing docker](https://github.com/bacurau/lma_amr_ros2_source/wiki/2%E2%80%90-Accessing-docker).
+> You should be inside a docker container before building and running the code. See [2- Accessing docker](https://github.com/bacurau/lma_amr_ros2_source/wiki/2%E2%80%90-Accessing-docker). If you are inside the docker container, you should be in the persistent folder.
 
-1. Builds the code.
+1. Navigate to lma_amr_ros2_source/src.
+```bash
+cd lma_amr_ros2_source/src/scripts
+```
+2. Execute the script.
 
 ``` bash
-colcon build
+./main.sh
 ```
+> [!NOTE]
+> The script installs de ros2 dependencies (including micro-ROS) builds and runs the project with 
+> ros2 launch amr_launch amr_launch.py. The scripts are commented, so check them for more details.
 
-2. Does the setup so ros2 can find your packages.
 
+3. Change the ROS2 domain id to 25 in a new terminal which will allow you to see the topics.
 ``` bash
-. ./install/setup.sh
+export ROS_DOMAIN_ID=25
+ros2 topic list # to see the current topics.
 ```
+> [!NOTE]
+> The default ROS_DOMAIN_ID is 0, but because we are using ROS_DOMAIN_ID=25, you would not be able to see the ROS2 topics in a new terminal tab.
 
-3. Execute the launch file to start multiple packages.
 
-``` bash
-ros2 launch launch_file.py  (need to put correct launch file name)
-```
+
+
+
+
+
+
+
+
 
 This image shows a simplified version of the sequence you should have followed.
 <img width="1668" height="509" alt="image" src="https://github.com/user-attachments/assets/3f13c144-4876-424b-8060-3adf2ad9903d" />
