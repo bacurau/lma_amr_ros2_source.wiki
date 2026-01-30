@@ -12,6 +12,6 @@
 - ## [AMR Sensors - ROS2 Driver Integration](AMR-Sensors-and-ROS-2-Driver-Integration)
 
 
-- ## [ROS2 topics](ROS2-topics)
+- ## [ROS2 information](ROS2-information)
 
 - ## [Backups](Backups)
