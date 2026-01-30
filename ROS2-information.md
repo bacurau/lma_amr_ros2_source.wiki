@@ -64,7 +64,7 @@
 | 51     | /temperature_battery        | acquisition_system                                      |               |         |
 | 52     | /temperature_left_motor     | acquisition_system                                      |               |         |
 | 53     | /temperature_right_motor    | acquisition_system                                      |               |         |
-| 54     | /tf                         | xsens_mti_node, robot_state_publisher_node                      |               |         |
+| 54     | /tf                         | xsens_mti_node, robot_state_publisher_node,odometry_node                      |               |         |
 | 55     | /tf_static                  | robot_state_publisher_node                                      |               |         |
 
 
