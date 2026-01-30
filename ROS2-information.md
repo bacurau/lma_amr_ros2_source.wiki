@@ -13,13 +13,13 @@
 
 | Number |            Topic            |              Publisher(s)             | Subscriber(s) | Details |
 |:------:|:---------------------------:|:-------------------------------------:|:-------------:|:-------:|
-| 1      | /Sick_Cloud_Back            |                                       |               |         |
-| 2      | /Sick_Cloud_Front           |                                       |               |         |
+| 1      | /Sick_Cloud_Back            |   sick_scan_back_node                                    |               |         |
+| 2      | /Sick_Cloud_Front           |   sick_scan_front_node                                    |               |         |
 | 3      | /battery_state              |   acquisition_system                                    |               |         |
-| 4      | /clock                      |   acquisition_system??                                     |               |         |
+| 4      | /clock                      |   acquisition_system??, odometry_node                                      |               |         |
 | 5      | /cmd_vel                    |   acquisition_system                                     |               |         |
 | 6      | /diagnostic_array           |   acquisition_system                                    |               |         |
-| 7      | /diagnostics                |                                       |               |         |
+| 7      | /diagnostics                |  sick_scan_back_node, sick_scan_front_node                                     |               |         |
 | 8      | /filter/euler               | xsens_mti_node                        |               |         |
 | 9      | /filter/free_acceleration   | xsens_mti_node                        |               |         |
 | 10     | /filter/positionlla         | xsens_mti_node                        |               |         |
@@ -28,18 +28,17 @@
 | 13     | /filter/velocity            | xsens_mti_node                        |               |         |
 | 14     | /gnss                       | xsens_mti_node                        |               |         |
 | 15     | /gnss_pose                  | xsens_mti_node                        |               |         |
-| 16     | /imu                        | acquisition_system                                  |               |         |
+| 16     | /imu                        | acquisition_system,sick_scan_back_node                                  |               |         |
 | 17     | /imu/acceleration           | xsens_mti_node                        |               |         |
 | 18     | /imu/angular_velocity       | xsens_mti_node                        |               |         |
 | 19     | /imu/data                   | xsens_mti_node                        |               |         |
 | 20     | /imu/mag                    | xsens_mti_node                        |               |         |
 | 21     | /imu/time_ref               | xsens_mti_node                        |               |         |
 | 22     | /imu/utctime                | xsens_mti_node                        |               |         |
-| 23     | /joint_states               | acquisition_system??                                      |               |         |
+| 23     | /joint_states               | acquisition_system??,robot_state_publisher_node, odometry_node                                      |               |         |
 | 24     | /nmea                       | xsens_mti_node                        |               |         |
-| 25     | /odom                       |                                       |               |         |
-| 26     | /odometry_ARM               | acquisition_system                                      |               |         |
-| 27     | /parameter_events           | acquisition_system??                                     |               |         |
+| 25     | /odom                       | odometry_node                                      |               |         |
+| 26     | /odometry_ARM               | acquisition_system                                      |               |         |   
 | 28     | /pressure                   | xsens_mti_node                        |               |         |
 | 29     | /range_back                 | acquisition_system                                      |               |         |
 | 30     | /range_back_left            | acquisition_system                                      |               |         |
@@ -53,19 +52,22 @@
 | 38     | /range_right                | acquisition_system                                      |               |         |
 | 39     | /range_right_left           | acquisition_system                                      |               |         |
 | 40     | /range_right_right          | acquisition_system                                      |               |         |
-| 41     | /robot_description          |                                       |               |         |
-| 42     | /rosout                     |                                       |               |         |
+| 41     | /robot_description          |  robot_state_publisher_node                                     |               |         |
 | 43     | /rtcm                       | mencionado no git de XSENS IMU sensor |               |         |
-| 44     | /sick_tim_5xx_back/encoder  |                                       |               |         |
-| 45     | /sick_tim_5xx_back/scan     |                                       |               |         |
-| 46     | /sick_tim_5xx_front/encoder |                                       |               |         |
-| 47     | /sick_tim_5xx_front/scan    |                                       |               |         |
+| 44     | /sick_tim_5xx_back/encoder  |    sick_scan_back_node                |               |         |
+| 45     | /sick_tim_5xx_back/scan     |    sick_scan_back_node                                   |               |         |
+| 46     | /sick_tim_5xx_front/encoder |    sick_scan_front_node                                   |               |         |
+| 47     | /sick_tim_5xx_front/scan    |    sick_scan_front_node                                   |               |         |
 | 48     | /status                     | xsens_mti_node                        |               |         |
 | 49     | /temperature                | xsens_mti_node                        |               |         |
 | 50     | /temperature_air            | acquisition_system                                      |               |         |
 | 51     | /temperature_battery        | acquisition_system                                      |               |         |
 | 52     | /temperature_left_motor     | acquisition_system                                      |               |         |
 | 53     | /temperature_right_motor    | acquisition_system                                      |               |         |
-| 54     | /tf                         | xsens_mti_node,                       |               |         |
-| 55     | /tf_static                  |                                       |               |         |
+| 54     | /tf                         | xsens_mti_node, robot_state_publisher_node                      |               |         |
+| 55     | /tf_static                  | robot_state_publisher_node                                      |               |         |
+
+
+>[!NOTE]
+> _parameter_events_ and _rosout_ are standard ROS2 topics and that is why they are not in the topics table.
 
