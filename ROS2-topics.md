@@ -58,6 +58,13 @@
 
 
 
+> [!NOTE]
+> Publishers and subscribers are ROS2 nodes, however, to facilitate your understanding, we may add another name in the following format
+**node_name(additional info)**.
+> For example: /xsens_mti_node(XSENS IMU sensor). /xsens_mti_node is the node created by the XSENS IMU sensor package.
+
+
+
 ## Additional info
 
 - XSENS IMU Sensor topics: check the ROS topics table at [https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client](https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client).
