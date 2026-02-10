@@ -1,3 +1,5 @@
+## Nodes table
+
 |            Node            |                                                                     Information                                                                    |                                Git Submodule                                |
 |:--------------------------:|:--------------------------------------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------:|
 |     acquisition_system     |                                                                                                                                                    |                                      No                                     |
@@ -7,7 +9,7 @@
 |    sick_scan_front_node    | Created by the SICK LiDAR sensor ROS2 package. Responsible for  publishing data related to the sick lidar localized in  the front of the  robot. |                 Yes (https://github.com/SICKAG/sick_scan_xd)                |
 |       xsens_mti_node       |                         Created by the XSENS IMU sensor ROS2 package. Responsible for  publishing data related to the imu.                         | Yes (https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client) |
 
-
+## Topics Table
 
 | Number | Topic    | Type          | Publisher(s)           | Subscriber(s)            | Details                |
 |:-----------------:|:-----------------------------:|:-------------:|:------------------------:|:--------------------------:|:----------------------:|
@@ -69,4 +71,26 @@
 
 >[!NOTE]
 > _parameter_events_ and _rosout_ are standard ROS2 topics and that is why they are not in the topics table.
+
+## Graphs
+
+### Whole system
+
+
+![whole_system](https://github.com/user-attachments/assets/1567115d-3fa4-4100-8b1f-5207f74f766d)
+
+### High level sensors
+
+![high_level_sensors](https://github.com/user-attachments/assets/f9c654fd-cb56-432d-8d9d-109f21f7e8d5)
+
+### Remaining parts of the system
+
+![acquisition_system_and_robot_state_publishe_and_odometry](https://github.com/user-attachments/assets/b195ac35-1e59-4370-8063-a195388f6070)
+
+
+
+
+
+
+
 
