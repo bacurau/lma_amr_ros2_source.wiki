@@ -1,3 +1,6 @@
+## Abstract
+This page shows the nodes and topics present in the system. First with tables and then with graphs.
+
 ## Nodes table
 
 |            Node            |                                                                     Information                                                                    |                                Git Submodule                                |
@@ -73,18 +76,17 @@
 > _parameter_events_ and _rosout_ are standard ROS2 topics and that is why they are not in the topics table.
 
 ## Graphs
+These graphs show the publisher and subscriber relationships of the topics and nodes of the system.
+First, the whole system is presented and then smaller parts are shown for better visualization.
+Currently, the system is not interconnected, that means the high level sensors are not connected to the rest of the system.  
 
 ### Whole system
-
-
 ![whole_system](https://github.com/user-attachments/assets/1567115d-3fa4-4100-8b1f-5207f74f766d)
 
 ### High level sensors
-
 ![high_level_sensors](https://github.com/user-attachments/assets/f9c654fd-cb56-432d-8d9d-109f21f7e8d5)
 
-### Remaining parts of the system
-
+### Acquisition system, robot state publisher and odometry
 ![acquisition_system_and_robot_state_publishe_and_odometry](https://github.com/user-attachments/assets/b195ac35-1e59-4370-8063-a195388f6070)
 
 
