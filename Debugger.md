@@ -36,25 +36,28 @@ gdb -tui $program_path
 ```
 Example: gdb -tui /home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7
 
+**------------------- Debugger is running------------------------**
+
 ### Gdb terminal:attach
 
 4. Find the $pid of the process.
 ```
-ps -ef | grep $name_of_executable
+ps -ef | grep $package_name/$name_of_executable
 ```
-Example: ps -ef | grep n7
+Example: ps -ef | grep p7/n7
 
-<img width="1086" height="78" alt="image" src="https://github.com/user-attachments/assets/81d171ff-2fa2-42ce-87ba-20ec4cee3f35" />
+<img width="1096" height="57" alt="image" src="https://github.com/user-attachments/assets/23d11968-f466-4118-bc78-b47b6c1b52c2" />
 
-In this case, the $pid would be _403412_. That is, the pid of the $program_path we found earlier.
+In this case, the $pid would be _503640_. That is, the pid of the $program_path we found earlier.
 
 
 5. Attach the gdb debugger to the process. You need "sudo" to attach to a running process.
 ```
 sudo gdb -tui --pid="$choosen_pid"
 ```
-Example: sudo gdb -tui --pid=403412
+Example: sudo gdb -tui --pid=503640
 
+**------------------- Debugger is running------------------------**
 
 > [!NOTE]
 > The "-tui" option is used to show to the user the code being debugged directly in the terminal window. Remove this option if you don't need to see the code.
@@ -201,13 +204,16 @@ Minimal version:
 ```
 
 ### Vscode attach: (Attach) ros2 debugger
+
 7. Find the $pid of the process.
 ```
-ps -ef | grep $name_of_executable
+ps -ef | grep $package_name/$name_of_executable
 ```
-Example: ps -ef | grep n7
+Example: ps -ef | grep p7/n7
 
-<img width="1086" height="78" alt="image" src="https://github.com/user-attachments/assets/81d171ff-2fa2-42ce-87ba-20ec4cee3f35" /> 
+<img width="1096" height="57" alt="image" src="https://github.com/user-attachments/assets/23d11968-f466-4118-bc78-b47b6c1b52c2" />
+
+In this case, the $pid would be _503640_. That is, the pid of the $program_path we found earlier.
 
 8. Change the value of "program": to "$program_path" and "processId": to $pid in the "(Attach) ros2 debugger" configuration in launch.json file.
 Example:
@@ -221,6 +227,8 @@ Example:
 > [!NOTE] 
 > You can change the name parameter if you would like. 
 >  "name": "(Attach) ros2 debugger" => "name": "my own name".
+
+**------------------- Debugger is running------------------------**
 
 
 ### Vscode launch: (Launch) ros2 debugger or (Launch without server) ros2 debugger
@@ -250,6 +258,8 @@ ros2 run --prefix "gdbserver localhost:3000" p7 n7
 8.b.2 Choose the "(Launch) ros2 debugger" configuration and click the green play button.
 <img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/7df0c6b9-790a-42e5-a97a-a66c473557f9" />
 
+**------------------- Debugger is running------------------------**
+
 #### Using a ros2 launch file
 
 A gdb server is needed when running a ros2 launch file. Therefore, the following changes are necessary
@@ -271,6 +281,7 @@ c_node = Node (
 
 <img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/a6fc3020-dc73-46b9-a148-33e266e81ca6" />
 
+**------------------- Debugger is running------------------------**
 
 ## Troubleshooting
 ### Code not showing on the gdb terminal
