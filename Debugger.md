@@ -1,12 +1,6 @@
 This page will teach you how to setup a debugger for ros2.
 
 
-## Manual setup using gdb directly on terminal
-> [!TIP]
-> Good tutorials for gdb can be found in https://juraph.com/miscellaneous/ros2_and_gdb/ and https://beej.us/guide/bggdb/.
-
-
-
 1. Build your project with debug options. Skip this if you have already built and wants to attach debugger to a running process.
 ```
 colcon build colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
@@ -17,13 +11,24 @@ colcon build colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
 . ./install/local_setup.bash
 ```
 
-3. Find the path of the executable you want to debug. The pattern is: __"$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".__ Example: /home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7
+
+3. Find the path of the executable you want to debug. The pattern is: __"$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".__ Example: /home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7. You need to pass the full path.
 
 
-**After the basic setup you have 2 options: to launch a ros2 executable with the debugger or to attach the debugger to a already running process. **
+You can debug using [gdb directly on terminal](#manual-setup-using-gdb-directly-on-terminal) or using the [vscode interface](#manual-setup-using-gdb-with-vscode-interface).
 
 
-## Launch executable with debugger
+
+## Manual setup using gdb directly on terminal
+> [!TIP]
+> Good tutorials for gdb can be found in https://juraph.com/miscellaneous/ros2_and_gdb/ and https://beej.us/guide/bggdb/.
+
+
+
+After the basic setup you have 2 options: to [launch a ros2 executable with the debugger](#gdb-terminallaunch) or to [attach the debugger to a already running process](#gdb-terminalattach).
+
+
+### Gdb terminal:launch
 
 4. Run the command:
 ```
@@ -31,7 +36,7 @@ gdb -tui $program_path
 ```
 Example: gdb -tui /home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7
 
-## Attach debugger to running process (a ros2 executable/node)
+### Gdb terminal:attach
 
 4. Find the $pid of the process.
 ```
@@ -56,9 +61,130 @@ Example: sudo gdb -tui --pid=403412
 
 
 ## Manual setup using gdb with vscode interface
+4. Download the vscode debugger extension (every language has their extensions). Should appear as a little bug in vscode:
+<img width="51" height="48" alt="image" src="https://github.com/user-attachments/assets/18900d31-423b-4a70-90f8-5c2ee4a185b1" />
 
 
+4. Create a folder called .vscode at the root of the place you opened vscode.
+Example:
+- ``` code debug ```: debug is the root folder
 
+<img width="306" height="80" alt="image" src="https://github.com/user-attachments/assets/a08f8191-b84d-4a57-a6c4-3cd6d5523633" />
+
+
+5. Create a launch.json file and use the complete or minimal version. The complete version has additional commands to make it prettier.
+
+Complete version:
+```
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(Attach) ros2 debugger",
+            "type": "cppdbg",
+            "request": "attach",
+            "program": "program",
+            "MIMode": "gdb",
+            "processId": "pid",
+            "useExtendedRemote": false,
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        
+        {
+            "name": "(Launch) ros2 debugger",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "program",
+            "args": [],
+            "stopAtEntry": true,         
+            "cwd": "/",
+            "environment": [],
+            "miDebuggerServerAddress": "localhost:3000",
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+
+
+    ]
+}
+
+```
+
+Minimal version:
+```
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(Attach) ros2 debugger",
+            "type": "cppdbg",
+            "request": "attach",
+            "program": "program",
+            "MIMode": "gdb",
+            "processId": "pid",
+            "useExtendedRemote": false
+        },
+        
+        {
+            "name": "(Launch) ros2 debugger",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "program",
+            "stopAtEntry": true,         
+            "cwd": "/",
+            "miDebuggerServerAddress": "localhost:3000",
+            "externalConsole": false,
+            "MIMode": "gdb"
+        }
+    ]
+}
+
+```
+
+### Vscode attach
+6. Find the $pid of the process.
+```
+ps -ef | grep $name_of_executable
+```
+Example: ps -ef | grep n7
+
+<img width="1086" height="78" alt="image" src="https://github.com/user-attachments/assets/81d171ff-2fa2-42ce-87ba-20ec4cee3f35" /> 
+
+7. Change the value of "program": to "$program_path" and "processId": to $pid in the launch.json file.
+Example:
+- "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
+- "processId": "330657"
+
+
+8. Click on the debugger extension.
+9. Choose the attach launcher.
+10. Click on the green play button.
+<img width="493" height="326" alt="image" src="https://github.com/user-attachments/assets/031407bd-b72c-41e2-acd4-c29c8d52d9d7" />
+
+### Vscode launch
 
 
 ## Troubleshooting
@@ -86,7 +212,6 @@ info b
 ```
 del $number_of_the_breakpoint
 ```
-
 
 
 
