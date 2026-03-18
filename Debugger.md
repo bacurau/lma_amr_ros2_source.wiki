@@ -73,6 +73,8 @@ Example:
 
 
 5. Create a launch.json file and use the complete or minimal version. The complete version has additional commands to make it prettier.
+> [!IMPORTANT]  
+> The name of the file needs to be launch.json and it has be inside of the __.vscode__ folder.
 
 Complete version:
 ```
@@ -180,7 +182,11 @@ Example:
 
 
 8. Click on the debugger extension.
-9. Choose the attach launcher.
+9. Choose the attach launcher ((Attach) ros2 debugger).
+
+> [!NOTE] 
+> You can change the name parameter if you would like. 
+>  "name": "(Attach) ros2 debugger" => "name": "my own name".
 10. Click on the green play button.
 <img width="493" height="326" alt="image" src="https://github.com/user-attachments/assets/031407bd-b72c-41e2-acd4-c29c8d52d9d7" />
 
