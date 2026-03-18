@@ -65,14 +65,14 @@ Example: sudo gdb -tui --pid=403412
 <img width="51" height="48" alt="image" src="https://github.com/user-attachments/assets/18900d31-423b-4a70-90f8-5c2ee4a185b1" />
 
 
-4. Create a folder called .vscode at the root of the place you opened vscode.
+5. Create a folder called .vscode at the root of the place you opened vscode.
 Example:
 - ``` code debug ```: debug is the root folder
 
 <img width="306" height="80" alt="image" src="https://github.com/user-attachments/assets/a08f8191-b84d-4a57-a6c4-3cd6d5523633" />
 
 
-5. Create a launch.json file and use the complete or minimal version. The complete version has additional commands to make it prettier.
+6. Create a launch.json file and use the complete or minimal version. The complete version has additional commands to make it prettier.
 > [!IMPORTANT]  
 > The name of the file needs to be launch.json and it has be inside of the __.vscode__ folder.
 
@@ -127,6 +127,30 @@ Complete version:
                     "ignoreFailures": true
                 }
             ]
+        }, 
+        {
+            "name": "(Launch without server) ros2 debugger",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "program",
+            "args": [],
+            "stopAtEntry": true,         
+            "cwd": "/",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+             "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
         }
 
 
@@ -160,14 +184,24 @@ Minimal version:
             "miDebuggerServerAddress": "localhost:3000",
             "externalConsole": false,
             "MIMode": "gdb"
+        }, 
+        {
+            "name": "(Launch without server) ros2 debugger",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "program",
+            "stopAtEntry": true,         
+            "cwd": "/",
+            "externalConsole": false,
+            "MIMode": "gdb"
         }
     ]
 }
 
 ```
 
-### Vscode attach
-6. Find the $pid of the process.
+### Vscode attach: (Attach) ros2 debugger
+7. Find the $pid of the process.
 ```
 ps -ef | grep $name_of_executable
 ```
@@ -175,14 +209,14 @@ Example: ps -ef | grep n7
 
 <img width="1086" height="78" alt="image" src="https://github.com/user-attachments/assets/81d171ff-2fa2-42ce-87ba-20ec4cee3f35" /> 
 
-7. Change the value of "program": to "$program_path" and "processId": to $pid in the launch.json file.
+8. Change the value of "program": to "$program_path" and "processId": to $pid in the "(Attach) ros2 debugger" configuration in launch.json file.
 Example:
 - "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
 - "processId": "330657"
 
 
-8. Click on the debugger extension.
-9. Choose the attach launcher ((Attach) ros2 debugger).
+9. Click on the debugger extension.
+10. Choose the attach launcher ((Attach) ros2 debugger).
 
 > [!NOTE] 
 > You can change the name parameter if you would like. 
@@ -190,7 +224,48 @@ Example:
 10. Click on the green play button.
 <img width="493" height="326" alt="image" src="https://github.com/user-attachments/assets/031407bd-b72c-41e2-acd4-c29c8d52d9d7" />
 
-### Vscode launch
+### Vscode launch: (Launch) ros2 debugger or (Launch without server) ros2 debugger
+
+7. Change the value of "program": to "$program_path" (path to your executable) in the launch.json file. For single executable without gdb server change the "(Launch) ros2 debugger" configuration. To use a gdb server or if you are using launch file change the  "(Launch without server) ros2 debugger" configuration.
+Example:
+- "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
+
+
+**To launch your ros2 project with the debugger, you have 2 options: [executing a single node](#executing-single-node) or [using a ros2 launch file](#using-a-ros2-launch-file)**
+
+#### Executing single node
+
+You have two options to execute a single node.
+
+8.a Without a server: Choose the "(Launch without server) ros2 debugger" configuration and click the green play button.
+
+<img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/686f2fad-1f1d-44b2-9cd8-ed80cc25ce4d" />
+
+
+8.b With a server:
+8.b.1 Run you executable with the command:
+``` ros2 run --prefix "gdbserver localhost:3000" pkg_name executable_name ```
+Example:
+
+ros2 run --prefix "gdbserver localhost:3000" p7 n7 
+8.b.2 Choose the "(Launch) ros2 debugger" configuration and click the green play button.
+<img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/7df0c6b9-790a-42e5-a97a-a66c473557f9" />
+
+#### Using a ros2 launch file
+
+A gdb server is needed when running a ros2 launch file. Therefore, the following changes are necessary
+8. Open the ros2 launch file which contains the node you want to debug.
+9. Add the parameter "prefix" with the value "gdbserver localhost:3000". Example:
+```
+c_node = Node (
+        prefix=["localhost:3000"],
+        executable='n5',
+        package='p5',
+        namespace='/',
+        output='screen',
+        name='n5_de_fora',
+ )
+```
 
 
 ## Troubleshooting
