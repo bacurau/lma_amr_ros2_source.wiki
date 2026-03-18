@@ -215,14 +215,13 @@ Example:
 - "processId": "330657"
 
 
-9. Click on the debugger extension.
-10. Choose the attach launcher ((Attach) ros2 debugger).
+9. Click on the debugger extension, choose the attach launcher ((Attach) ros2 debugger) and click on the green play button.
+<img width="493" height="326" alt="image" src="https://github.com/user-attachments/assets/031407bd-b72c-41e2-acd4-c29c8d52d9d7" /> 
 
 > [!NOTE] 
 > You can change the name parameter if you would like. 
 >  "name": "(Attach) ros2 debugger" => "name": "my own name".
-10. Click on the green play button.
-<img width="493" height="326" alt="image" src="https://github.com/user-attachments/assets/031407bd-b72c-41e2-acd4-c29c8d52d9d7" />
+
 
 ### Vscode launch: (Launch) ros2 debugger or (Launch without server) ros2 debugger
 
@@ -254,11 +253,12 @@ ros2 run --prefix "gdbserver localhost:3000" p7 n7
 #### Using a ros2 launch file
 
 A gdb server is needed when running a ros2 launch file. Therefore, the following changes are necessary
+
 8. Open the ros2 launch file which contains the node you want to debug.
-9. Add the parameter "prefix" with the value "gdbserver localhost:3000". Example:
+9. Add the parameter "prefix" with the value "gdbserver localhost:3000". Example with a python file:
 ```
 c_node = Node (
-        prefix=["localhost:3000"],
+        prefix='gdbserver localhost:3000',
         executable='n5',
         package='p5',
         namespace='/',
@@ -266,6 +266,10 @@ c_node = Node (
         name='n5_de_fora',
  )
 ```
+10. Launch your ros2 project ``` ros2 launch pkg_name ros2_launcher_name ```
+11. Enter the debug extension, choose the configuration "(Launch) ros2 debugger" and click on the green play button.
+
+<img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/a6fc3020-dc73-46b9-a148-33e266e81ca6" />
 
 
 ## Troubleshooting
