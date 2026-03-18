@@ -13,7 +13,7 @@ colcon build colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
 . ./install/local_setup.bash
 ```
 
-3. Find the path of the executable you want to debug. The pattern is: "$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".
+3. Find the path of the executable you want to debug. The pattern is: __"$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".__
 Example: /home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7
 
 3. Run the command:
