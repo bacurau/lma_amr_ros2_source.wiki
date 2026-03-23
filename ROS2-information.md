@@ -96,7 +96,7 @@ Currently, the system is not interconnected, that means the high level sensors a
 
 To generate these graphs:
 1. Edit launch file (amr_launch/launch/amr_launch.py) according to the graph you want to generate. 
-2. Run the project
+2. Run the project [How to Run the Code](How-to-run-the-code).
 3. 
 ```
 ros2 run rqt_graph rqt_graph
