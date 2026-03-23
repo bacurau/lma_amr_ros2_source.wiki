@@ -95,28 +95,40 @@ First, the whole system is presented and then smaller parts are shown for better
 Currently, the system is not interconnected, that means the high level sensors are not connected to the rest of the system.  
 
 To generate these graphs:
-1. Run the project
-2. 
+1. Edit launch file (amr_launch/launch/amr_launch.py) according to the graph you want to generate. 
+2. Run the project
+3. 
 ```
 ros2 run rqt_graph rqt_graph
 ```
-3. Click to hide debug and params and show "Nodes/Topics active".
+4. Click to hide debug and params and show "Nodes/Topics active".
 <img width="510" height="127" alt="image" src="https://github.com/user-attachments/assets/44358b99-97ab-4bf9-bfb1-9de40bc50ac6" />
 
 
+
 ### Whole system
-![whole_system](https://github.com/user-attachments/assets/1567115d-3fa4-4100-8b1f-5207f74f766d)
+No change to launch file is needed.
+
+![system-cropped](https://github.com/user-attachments/assets/8a15265d-9881-4de6-b620-387279263a4b)
+
 
 ### High level sensors
-![high_level_sensors](https://github.com/user-attachments/assets/f9c654fd-cb56-432d-8d9d-109f21f7e8d5)
+1. Comment these lines in the launch file:
+
+    main_launch_description.add_action(robot_state_publisher_node)
+    main_launch_description.add_action(stm32_launch_file)
+    main_launch_description.add_action(localization_launch_file)
+
+![high_level_sensors-cropped](https://github.com/user-attachments/assets/2738a365-b33d-4d3b-9479-0ed434fa703a)
+
+
 
 ### Acquisition system, robot state publisher and odometry
-![acquisition_system_and_robot_state_publishe_and_odometry](https://github.com/user-attachments/assets/b195ac35-1e59-4370-8063-a195388f6070)
+1. Comment this line in the launch file:
+
+    main_launch_description.add_action(sensors_launch_file)
 
 
-
-
-
-
+![acquisition_system_and_robot_state_publishe_and_odometry-cropped](https://github.com/user-attachments/assets/7cadaa0f-291d-4614-96df-0709d3d2f250)
 
 
