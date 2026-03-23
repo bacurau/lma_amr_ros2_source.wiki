@@ -14,4 +14,6 @@
 
 - ## [ROS2 information](ROS2-information)
 
+- ## [How to setup the debugger](Debugger)
+
 - ## [Backups](Backups)
