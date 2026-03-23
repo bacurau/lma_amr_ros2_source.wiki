@@ -19,28 +19,28 @@ This page shows the nodes and topics present in the system. First with tables an
 |1|/Sick_Cloud_Back|sensor_msgs/msg/PointCloud2|/sick_scan_back_node|/sick_scan_back_node, /sick_scan_back_node||
 |2|/Sick_Cloud_Front|sensor_msgs/msg/PointCloud2|/sick_scan_front_node|/sick_scan_front_node, /sick_scan_front_node||
 |3|/battery_state|sensor_msgs/msg/BatteryState|/acquisition_system|||
-|4|/clock|rosgraph_msgs/msg/Clock|/acquisition_system|/odometry_node||
+|4|/clock|rosgraph_msgs/msg/Clock|/acquisition_system|||
 |5|/cmd_vel|geometry_msgs/msg/Twist||/acquisition_system||
 |6|/diagnostic_array|diagnostic_msgs/msg/DiagnosticArray|/acquisition_system|||
 |7|/diagnostics|diagnostic_msgs/msg/DiagnosticArray|/sick_scan_back_node, /sick_scan_front_node|||
-|8|/filter/euler|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
-|9|/filter/free_acceleration|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
-|10|/filter/positionlla|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
-|11|/filter/quaternion|geometry_msgs/msg/QuaternionStamped|/xsens_mti_node|||
-|12|/filter/twist|geometry_msgs/msg/TwistStamped|/xsens_mti_node|||
-|13|/filter/velocity|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
-|14|/gnss|sensor_msgs/msg/NavSatFix|/xsens_mti_node|||
-|15|/gnss_pose|geometry_msgs/msg/PoseStamped|/xsens_mti_node|||
-|16|/imu|sensor_msgs/msg/Imu|/acquisition_system|||
-|17|/imu/acceleration|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
-|18|/imu/angular_velocity|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
-|19|/imu/data|sensor_msgs/msg/Imu|/xsens_mti_node|||
-|20|/imu/mag|sensor_msgs/msg/MagneticField|/xsens_mti_node|||
-|21|/imu/time_ref|sensor_msgs/msg/TimeReference|/xsens_mti_node|||
-|22|/imu/utctime|sensor_msgs/msg/TimeReference|/xsens_mti_node|||
-|23|/joint_states|sensor_msgs/msg/JointState|/acquisition_system|/robot_state_publisher_node, /odometry_node||
-|24|/nmea|nmea_msgs/msg/Sentence|/xsens_mti_node|||
-|25|/odom|nav_msgs/msg/Odometry|/odometry_node|||
+|8|/fake_imu_sick|sensor_msgs/msg/Imu|/sick_scan_back_node, /sick_scan_front_node||The sick scan driver creates a phantom imu topic. This happens in the file sick_scan_xd/driver/src/sick_scan_common.cpp at the line "imuScan_pub_ = rosAdvertise<ros_sensor_msgs::Imu>(nh, imu_topic, 100);". Advertise is a ros1 method, so the mistake might originate from this. In sick_back and sick_front launch, two parameters were added <param name="imu_enable" type="bool" value="False" /> and <param name="imu_topic" type="string" value="fake_imu_sick"/>. The imu_enable does nothing currently, but it is supposed to be the correct approach to deactivating this topic. This phantom imu topic was renamed to avoid name collision with another existing topic.|
+|9|/filter/euler|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
+|10|/filter/free_acceleration|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
+|11|/filter/positionlla|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
+|12|/filter/quaternion|geometry_msgs/msg/QuaternionStamped|/xsens_mti_node|||
+|13|/filter/twist|geometry_msgs/msg/TwistStamped|/xsens_mti_node|||
+|14|/filter/velocity|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
+|15|/gnss|sensor_msgs/msg/NavSatFix|/xsens_mti_node|||
+|16|/gnss_pose|geometry_msgs/msg/PoseStamped|/xsens_mti_node|||
+|17|/imu|sensor_msgs/msg/Imu|/acquisition_system|||
+|18|/imu/acceleration|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
+|19|/imu/angular_velocity|geometry_msgs/msg/Vector3Stamped|/xsens_mti_node|||
+|20|/imu/data|sensor_msgs/msg/Imu|/xsens_mti_node|||
+|21|/imu/mag|sensor_msgs/msg/MagneticField|/xsens_mti_node|||
+|22|/imu/time_ref|sensor_msgs/msg/TimeReference|/xsens_mti_node|||
+|23|/imu/utctime|sensor_msgs/msg/TimeReference|/xsens_mti_node|||
+|24|/joint_states|sensor_msgs/msg/JointState|/acquisition_system|/robot_state_publisher_node||
+|25|/nmea|nmea_msgs/msg/Sentence|/xsens_mti_node|||
 |26|/odometry_ARM|nav_msgs/msg/Odometry|/acquisition_system|||
 |27|/pressure|sensor_msgs/msg/FluidPressure|/xsens_mti_node|||
 |28|/range_back|sensor_msgs/msg/Range|/acquisition_system|||
@@ -67,8 +67,9 @@ This page shows the nodes and topics present in the system. First with tables an
 |49|/temperature_battery|sensor_msgs/msg/Temperature|/acquisition_system|||
 |50|/temperature_left_motor|sensor_msgs/msg/Temperature|/acquisition_system|||
 |51|/temperature_right_motor|sensor_msgs/msg/Temperature|/acquisition_system|||
-|52|/tf|tf2_msgs/msg/TFMessage|/robot_state_publisher_node, /odometry_node|||
+|52|/tf|tf2_msgs/msg/TFMessage|/robot_state_publisher_node|||
 |53|/tf_static|tf2_msgs/msg/TFMessage|/robot_state_publisher_node|||
+
 
 
 
