@@ -113,6 +113,9 @@ cd /home/lma/Downloads/MT_Software_Suite_linux-x64_2025.2_b20250509.1_r174480642
 ./mtmanager
 ```
 
+> [!NOTE]
+> If it is not downloaded, download it at https://www.xsens.com/support/software-documentation.
+
 2. Click on device settings
 
 <img width="417" height="141" alt="image" src="https://github.com/user-attachments/assets/d62ce7cd-bfe1-474d-9053-74a303a0313a" />
@@ -122,8 +125,7 @@ cd /home/lma/Downloads/MT_Software_Suite_linux-x64_2025.2_b20250509.1_r174480642
 > [!IMPORTANT]
 > The baudrate should be set to 2.000.000.
 
-> [!NOTE]
-> If it is not downloaded, download it at https://www.xsens.com/support/software-documentation.
+
 
 #### Ros2 Parameter file (xsens_mti_node.yaml)
 
