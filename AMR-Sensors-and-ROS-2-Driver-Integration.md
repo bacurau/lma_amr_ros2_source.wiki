@@ -86,6 +86,7 @@ This internally invokes the `sick_generic_caller` node using both launch configu
 ---
 
 ## 🧭 XSENS IMU Driver
+The model being used is the MTi-680g.
 
 ### 📦 Install Required Dependencies
 
@@ -95,6 +96,29 @@ sudo apt install ros-jazzy-mavros-msgs
 ```
 
 These packages are needed for NMEA and MAVROS-compatible IMU data parsing.
+
+
+### ⚙️ Configuration
+
+There are 2 ways to set up the configurations for this sensor: [Xsens MT Manager](#xsens-mt-manager) or [ros2 parameter file (xsens_mti_node.yaml)](#ros2-parameter-file-xsens_mti_nodeyaml).
+
+#### Xsens MT Manager
+1. In the robot computer, this is already installed. You can open the software by navigating to _/home/lma/Downloads/MT_Software_Suite_linux-x64_2025.2_b20250509.1_r1744806423/MT_Software_Suite_linux-x64_2025.2/mtmanager_linux-x64_2025.2/mtmanager/linux-x64/bin/_ and executing the file mtmanager.
+
+```
+cd /home/lma/Downloads/MT_Software_Suite_linux-x64_2025.2_b20250509.1_r1744806423/MT_Software_Suite_linux-x64_2025.2/mtmanager_linux-x64_2025.2/mtmanager/linux-x64/bin/
+```
+
+```
+./mtmanager
+```
+
+> [!NOTE]
+> If it is not downloaded, download it at https://www.xsens.com/support/software-documentation.
+
+#### Ros2 Parameter file (xsens_mti_node.yaml)
+
+
 
 ---
 
