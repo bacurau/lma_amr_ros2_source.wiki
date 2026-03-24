@@ -128,7 +128,12 @@ cd /home/lma/Downloads/MT_Software_Suite_linux-x64_2025.2_b20250509.1_r174480642
 
 
 #### Ros2 Parameter file (xsens_mti_node.yaml)
+The parameter file is called xsens_mti_node.yaml. Change the parameters however you see fit (**TODO: Upload a working version of this file**).
+For the alterations to take place, one parameter has to be set true and the ros2 project needs to be rebuilt.
 
+```
+enable_deviceConfig: true
+``` 
 
 
 ---
