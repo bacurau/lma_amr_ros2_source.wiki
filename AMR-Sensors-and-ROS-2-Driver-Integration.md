@@ -85,7 +85,7 @@ This internally invokes the `sick_generic_caller` node using both launch configu
 
 ---
 
-## 🧭 XSENS IMU Driver
+## 🧭 XSENS IMU Driver (`xsens_mti_ros2_driver` and `ntrip`)
 The model being used is the MTi-680g.
 
 ### 📦 Install Required Dependencies
