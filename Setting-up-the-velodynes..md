@@ -24,7 +24,7 @@
 
 
 6. We have 2 Velodynes. To verify that the first Velodyne is sending data, add the filter
-     ``` eth.src_resolved ~ “velodyne_38” ```
+     ``` eth.src_resolved ~ "velodyne_38" ```
 
 
 <img width="975" height="536" alt="Screenshot from 2026-04-09 11-03-55" src="https://github.com/user-attachments/assets/fb647911-f6fd-4920-b01e-d2c60a28f3d3" />
