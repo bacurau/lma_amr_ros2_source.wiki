@@ -11,7 +11,7 @@
 
 - ## [AMR Sensors - ROS2 Driver Integration](AMR-Sensors-and-ROS-2-Driver-Integration)
 
-- ## [Setting up the velodynes](#Setting-up-the-velodynes.)
+- ## [Setting up the velodynes](Setting-up-the-velodynes.)
 
 - ## [ROS2 information](ROS2-information)
 
