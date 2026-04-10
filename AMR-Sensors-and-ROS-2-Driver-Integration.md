@@ -139,7 +139,7 @@ enable_deviceConfig: true
 
 ---
 
-## :flashlight: Velodyne Puck Lite driver (`velodyne`)
+## :cyclone: Velodyne Puck Lite driver (`velodyne`)
 
 First, setup the internet configurations for the velodyne. Access [Setting up the velodynes](Setting-up-the-velodynes).
 
