@@ -6,6 +6,7 @@ This module handles integration and configuration of LiDAR and IMU sensors for a
 
 - **SICK LiDAR**: via [`sick_scan_xd`](https://github.com/SICKAG/sick_scan_xd)
 - **XSENS IMU**: via [`xsens`](https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client)
+- **Velodyne Puck Lite**: via [`velodyne`](https://github.com/ros-drivers/velodyne)
 
 ---
 
@@ -137,6 +138,20 @@ enable_deviceConfig: true
 
 
 ---
+
+## :flashlight: Velodyne Puck Lite driver (`velodyne`)
+
+First, setup the internet configurations for the velodyne. Access [Setting up the velodynes](Setting-up-the-velodynes).
+
+### 🔧 Build Instructions
+In the current version, the velodyne was added as a submodule to the project. 
+
+1. **Add the Driver as a Submodule**
+   ```bash
+   cd ./lma_amr_ros2_source/src/amr_sensors
+   git submodule add https://github.com/ros-drivers/velodyne.git
+   ```
+
 
 ## 📂 Repository Structure
 
