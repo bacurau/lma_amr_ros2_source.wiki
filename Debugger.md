@@ -3,7 +3,7 @@ This page will teach you how to setup a debugger for ros2.
 
 1. Build your project with debug options. Skip this if you have already built and wants to attach debugger to a running process.
 ```
-colcon build colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
+colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
 ```
 
 2. Source your project
