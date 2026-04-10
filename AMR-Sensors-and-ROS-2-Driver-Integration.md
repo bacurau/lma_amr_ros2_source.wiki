@@ -152,6 +152,11 @@ In the current version, the velodyne was added as a submodule to the project.
    git submodule add https://github.com/ros-drivers/velodyne.git
    ```
 
+2. Adding firewall rules
+sudo ufw allow in on enp2s0 proto udp from 192.200.253.202 port 2368 to 192.200.253.14 port 2369
+sudo ufw allow in on enp2s0 proto udp from 192.200.253.204 port 2368 to 192.200.253.14 port 2370
+
+
 
 ## 📂 Repository Structure
 
