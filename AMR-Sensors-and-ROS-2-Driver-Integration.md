@@ -151,16 +151,43 @@ In the current version, the velodyne was added as a submodule to the project.
    cd ./lma_amr_ros2_source/src/amr_sensors
    git submodule add https://github.com/ros-drivers/velodyne.git
    ```
+2. Make 2 copies of the velodyne-all-nodes-VLP16-launch.py, change the parms file to the correct ones.
+3. 
 
-2. Adding firewall rules
+
+9. At this point, you should be able to see the packages arriving at wireshark and the velodyne web interface. However, the firewall ufw might block these packages. This means your ros2 program won't be able to access them. First, check if ufw is active and what rules are being applied.
 
 ```
-sudo ufw allow in on enp2s0 proto udp from 192.200.253.202 port 2368 to 192.200.253.14 port 2369
+sudo ufw status verbose
 ```
+<img width="949" height="98" alt="image" src="https://github.com/user-attachments/assets/f5adae5d-2af6-4b9b-b5f2-39de289bc474" />
+
+
+Now, add 2 rules to your ufw:
+
+  9.1. Allows enp2s0 (ethernet cable) communication from the ipv4: 192.200.253.202 and port 2368 to the ip 192.200.253.14 and port 2369 with udp.
 
 ```
-sudo ufw allow in on enp2s0 proto udp from 192.200.253.204 port 2368 to 192.200.253.14 port 2370
+ sudo ufw allow in on enp2s0 from 192.200.253.202 port 2368 to 192.200.253.14 port 2369 proto udp
 ```
+  9.2. Allows enp2s0 (ethernet cable) communication from the ipv4: 192.200.253.204 and port 2368 to the ip 192.200.253.14 and port 2370 with udp.
+```
+sudo ufw allow in on enp2s0 from 192.200.253.204 port 2368 to 192.200.253.14 port 2370 proto udp
+```
+
+<img width="942" height="200" alt="image" src="https://github.com/user-attachments/assets/9548a962-52e7-4e30-94df-6edcddc103f4" />
+ 
+
+> [!NOTE]
+> If none of these rules work, you can deactivate the firewall with ``` ufw disable ``` to see if it works. This is not recommended. However, 
+> if it works, check if the IPV4s match the correct ones (the IPV4s values might have changed) and check if some added rule is not blocking 
+> this traffic.
+> To reactivate the firewall: ``` ufw enable ```.
+
+> [!NOTE]
+> To delete a rule, check their numbers with ```sudo ufw status numbered ``` and then ``` sudo ufw delete $RULE_NUMBER ```.
+> Example: ``` sudo ufw delete 1 ```.
+
 
 
 
