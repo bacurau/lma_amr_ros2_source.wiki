@@ -143,7 +143,7 @@ enable_deviceConfig: true
 
 First, setup the internet configurations for the velodyne. Access [Setting up the velodynes](Setting-up-the-velodynes).
 
-### 🔧 Build Instructions
+### 🔧 Build Instructions for single velodyne
 In the current version, the velodyne was added as a submodule to the project. 
 
 1. **Add the Driver as a Submodule**
@@ -151,11 +151,73 @@ In the current version, the velodyne was added as a submodule to the project.
    cd ./lma_amr_ros2_source/src/amr_sensors
    git submodule add https://github.com/ros-drivers/velodyne.git
    ```
-2. Make 2 copies of the velodyne-all-nodes-VLP16-launch.py, change the parms file to the correct ones.
-3. 
+2. Change the configurations in the file velodyne/velodyne/launch/VLP16-velodyne_driver_node-params.yaml.
+Example:
 
+```
+velodyne_driver_node:
+    ros__parameters:
+        device_ip: 192.200.253.202
+        gps_time: false
+        time_offset: 0.0
+        enabled: true
+        read_once: false
+        read_fast: false
+        repeat_delay: 0.0
+        frame_id: Velodyne_Back_Left_D_Link
+        model: VLP16
+        rpm: 600.0
+        port: 2369
+        timestamp_first_packet: false
+```
 
-9. At this point, you should be able to see the packages arriving at wireshark and the velodyne web interface. However, the firewall ufw might block these packages. This means your ros2 program won't be able to access them. First, check if ufw is active and what rules are being applied.
+3. Launch the ros2 file velodyne/velodyne/launch/velodyne-all-nodes-VLP16-launch.py. This is the file because we are using Velodyne Puck Lite.
+
+```
+ros2 launch velodyne velodyne-all-nodes-VLP16-launch.py
+```
+
+### 🔧 Build Instructions for multiple velodynes
+In our project, we have 2 velodynes. This is how it was set up:
+1. **Add the Driver as a Submodule**
+   ```bash
+   cd ./lma_amr_ros2_source/src/amr_sensors
+   git submodule add https://github.com/ros-drivers/velodyne.git
+   ```
+2. Make n copies of the file velodyne/velodyne/launch/VLP16-velodyne_driver_node-params.yaml and change the configuration for each one.
+Each copy should be inserted in amr_sensors/amr_sensors/param/.
+Example:
+
+```
+velodyne_driver_node:
+    ros__parameters:
+        device_ip: 192.200.253.202
+        gps_time: false
+        time_offset: 0.0
+        enabled: true
+        read_once: false
+        read_fast: false
+        repeat_delay: 0.0
+        frame_id: Velodyne_Back_Left_D_Link
+        model: VLP16
+        rpm: 600.0
+        port: 2369
+        timestamp_first_packet: false
+```
+
+3. Create a main and a secundary launch for the velodyne, the main launch should call the secundary launch with different namespaces. The secundary file is a copy of  velodyne/velodyne/launch/velodyne-all-nodes-VLP16-launch.py. However, this file needs to be edited to receive launch arguments for the namespace and file path of the parameters file (n_copy_of_VLP16-velodyne_driver_node-params.yaml)
+
+4. Launch the velodyne main launch file velodyne_launch.py.
+
+```
+ros2 launch amr_sensors velodyne_launch.py
+```
+
+# Troubleshooting
+
+If you are receiving the error ``` Velodyne poll timeout() ```, this might mean that the firewall (ufw) is blocking the sensor data. First, check if ufw is active and what rules are being applied.
+
+1.
 
 ```
 sudo ufw status verbose
@@ -165,12 +227,12 @@ sudo ufw status verbose
 
 Now, add 2 rules to your ufw:
 
-  9.1. Allows enp2s0 (ethernet cable) communication from the ipv4: 192.200.253.202 and port 2368 to the ip 192.200.253.14 and port 2369 with udp.
+  2. Allows enp2s0 (ethernet cable) communication from the ipv4: 192.200.253.202 and port 2368 to the ip 192.200.253.14 and port 2369 with udp.
 
 ```
  sudo ufw allow in on enp2s0 from 192.200.253.202 port 2368 to 192.200.253.14 port 2369 proto udp
 ```
-  9.2. Allows enp2s0 (ethernet cable) communication from the ipv4: 192.200.253.204 and port 2368 to the ip 192.200.253.14 and port 2370 with udp.
+  3. Allows enp2s0 (ethernet cable) communication from the ipv4: 192.200.253.204 and port 2368 to the ip 192.200.253.14 and port 2370 with udp.
 ```
 sudo ufw allow in on enp2s0 from 192.200.253.204 port 2368 to 192.200.253.14 port 2370 proto udp
 ```
