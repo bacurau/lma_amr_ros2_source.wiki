@@ -152,6 +152,12 @@ In the current version, the velodyne was added as a submodule to the project.
    git submodule add https://github.com/ros-drivers/velodyne.git
    ```
 2. Change the configurations in the file velodyne/velodyne/launch/VLP16-velodyne_driver_node-params.yaml.
+The important parameters are: 
+
+- device_ip: ipv4 of a velodyne
+- port: udp port to be used
+- frame_id: frame used in your urdf file (if you don't have one, use the standard frame "velodyne")
+
 Example:
 
 ```
@@ -185,11 +191,16 @@ In our project, we have 2 velodynes. This is how it was set up:
    git submodule add https://github.com/ros-drivers/velodyne.git
    ```
 2. Make n copies of the file velodyne/velodyne/launch/VLP16-velodyne_driver_node-params.yaml and change the configuration for each one.
-Each copy should be inserted in amr_sensors/amr_sensors/param/.
+Each copy should be inserted in amr_sensors/amr_sensors/param/. The important parameters are: 
+
+- device_ip: ipv4 of a velodyne
+- port: udp port to be used
+- frame_id: frame used in your urdf file (if you don't have one, use the standard frame "velodyne")
+
 Example:
 
 ```
-velodyne_driver_node:
+/velodyne_back_left/velodyne_driver_node:
     ros__parameters:
         device_ip: 192.200.253.202
         gps_time: false
@@ -205,7 +216,7 @@ velodyne_driver_node:
         timestamp_first_packet: false
 ```
 
-3. Create a main and a secundary launch for the velodyne, the main launch should call the secundary launch with different namespaces. The secundary file is a copy of  velodyne/velodyne/launch/velodyne-all-nodes-VLP16-launch.py. However, this file needs to be edited to receive launch arguments for the namespace and file path of the parameters file (n_copy_of_VLP16-velodyne_driver_node-params.yaml)
+3. Create a main and a secundary launch for the velodyne, the main launch should call the secundary launch with different namespaces. The secundary file is a copy of  velodyne/velodyne/launch/velodyne-all-nodes-VLP16-launch.py. However, this file needs to be edited to receive launch arguments for the namespace and file path of the parameters file (velodyne_back_left_params.yaml)
 
 4. Launch the velodyne main launch file velodyne_launch.py.
 
@@ -213,9 +224,9 @@ velodyne_driver_node:
 ros2 launch amr_sensors velodyne_launch.py
 ```
 
-# Troubleshooting
+### Troubleshooting
 
-If you are receiving the error ``` Velodyne poll timeout() ```, this might mean that the firewall (ufw) is blocking the sensor data. First, check if ufw is active and what rules are being applied.
+If you are receiving the error ``` Velodyne poll timeout() ``` or no data is arriving, this might mean that the firewall (ufw) is blocking the sensor data. First, check if ufw is active and what rules are being applied.
 
 1.
 
