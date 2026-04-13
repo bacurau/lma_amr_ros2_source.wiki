@@ -19,7 +19,7 @@
 > [!IMPORTANT]
 > You will apply 2 filters to view the data from the Velodynes. If they do not appear, try the filter  ```eth.src_resolved ~ "velodyne"```. 
 > If none of the filters work, there can be 2 problems: 
-> 1- ethernet or power cables are not properly connected to the velodyne. Try to disconnect and connect the ethernet cables, and also try switching the pluged cables. The ethernet cable, pluged to the velodyne, might not be pluged to the switch.
+> 1- ethernet or power cables are not properly connected to the velodyne. Try to disconnect and connect the ethernet cable. Try switching the pluged cables as well. The ethernet cable, pluged to the velodyne, might not be pluged to the switch.
 > 2- Ip was not configured properly. Go to [Fixing Ethernet Configuration](#fixing-ethernet-configuration) 
 
 
@@ -48,19 +48,21 @@
 
 <img width="975" height="574" alt="Screenshot from 2026-04-09 11-20-05" src="https://github.com/user-attachments/assets/c53f2d6a-86b9-4002-9f31-3286f2d0e4a2" />
 
-
+> [!IMPORTANT]
+> DO NOT USE DHCP IN THE CONFIGURATION, it will break the communication.
 
 
 
 ## Fixing Ethernet configuration
 It is possible that the connection to Velodyne was not established automatically. 
 
-
-
-The message “Who has 192.200.253.14? Tell 192.200.253.204” is essentially looking for a specific IP address to communicate with.
+In the wireshark program, you might see the message "Who has 192.200.253.14? Tell 192.200.253.204". This means that the sensor (ip:192.200.253.204) is looking for the ip:192.200.253.14 address to communicate with. The second ip (192.200.253.14) should be the computer ethernet ip. 
 To resolve this, simply change your computer’s Ethernet settings.
 
 <img width="813" height="530" alt="Screenshot from 2026-04-09 10-55-40" src="https://github.com/user-attachments/assets/50b7807c-7b25-4f54-b985-4b8fe1da1dfe" />
 
 <img width="813" height="530" alt="Screenshot from 2026-04-09 10-58-49" src="https://github.com/user-attachments/assets/ceac2668-b239-4171-b6e3-e1311b0257f6" />
+
+> [!IMPORTANT]
+> DO NOT USE DHCP IN THE CONFIGURATION, it will break the communication.
 
