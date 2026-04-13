@@ -306,3 +306,4 @@ lma_amr_ros2_source/src/amr_sensors/
 For additional configuration examples and troubleshooting:
 - SICK SCAN XD Docs: [https://github.com/SICKAG/sick_scan_xd](https://github.com/SICKAG/sick_scan_xd)
 - XSENS ROS Drivers: [https://github.com/xsens](https://github.com/xsens)
+- Velodyne ROS Drivers: [https://github.com/ros-drivers/velodyne](https://github.com/ros-drivers/velodyne)
