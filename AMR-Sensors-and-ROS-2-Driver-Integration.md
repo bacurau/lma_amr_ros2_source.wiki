@@ -193,24 +193,30 @@ sudo ufw allow in on enp2s0 from 192.200.253.204 port 2368 to 192.200.253.14 por
 
 ## 📂 Repository Structure
 
+
+
 ```
-.
-lma_amr_ros2_source/
-├── src/
-|    ├── amr_sensors/
-|    │   ├── include
-|    │   ├── launch/
-│    │   │   ├── sick_front.launch
-│    │   │   ├── sick_back.launch
-│    │   │   ├── imu.launch.py
-│    │   │   └── lidar.launch.py
-|    │   ├── lib
-|    │   ├── package.xml
-|    │   ├── param
-|    │   ├── src
-|    │   └── xsens_mti_node.yaml
-|    ├── Xsens_MTi_ROS_Driver_and_Ntrip_Client/ ← Git submodule
-|    └── sick_scan_xd/ ← Git submodule
+lma_amr_ros2_source/src/amr_sensors/
+├── amr_sensors
+|   ├── CMakeLists.txt
+|   ├── launch
+|   │   ├── imu.launch.py
+|   │   ├── lidar.launch.py
+|   │   ├── secondary_launchs
+|   │   │   ├── sick_back.launch
+|   │   │   ├── sick_front.launch
+|   │   │   └── velodyne_VLP16_individual_launch.py
+|   │   ├── sensors_main_launch.py
+|   │   └── velodyne_launch.py
+|   ├── package.xml
+|   └── param
+|       ├── velodyne_back_left_params.yaml
+|       ├── velodyne_front_right_params.yaml
+|       └── xsens_params.yaml
+|
+├── sick_scan_xd ← Git submodule
+├── velodyne ← Git submodule
+└── Xsens_MTi_ROS_Driver_and_Ntrip_Client ← Git submodule
 ```
 ---
 
