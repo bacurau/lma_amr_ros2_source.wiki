@@ -33,9 +33,9 @@ sudo reboot
 > [!WARNING]
 > You should be inside a docker container before building and running the code. See [2- Accessing docker](https://github.com/bacurau/lma_amr_ros2_source/wiki/2%E2%80%90-Accessing-docker). If you are inside the docker container, you should be in the persistent folder.
 
-1. Navigate to lma_amr_ros2_source/src.
+1. Navigate to the scripts folder.
 ```bash
-cd lma_amr_ros2_source/scripts
+cd scripts
 ```
 2. Execute the script.
 
