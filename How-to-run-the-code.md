@@ -35,7 +35,7 @@ sudo reboot
 
 1. Navigate to the scripts folder.
 ```bash
-cd scripts
+cd /persistent/scripts
 ```
 2. Execute the script.
 
