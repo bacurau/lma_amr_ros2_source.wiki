@@ -37,6 +37,11 @@ sudo reboot
 ```bash
 cd /persistent/scripts
 ```
+
+> [!IMPORTANT]
+> If you did not specify a branch when cloning this repository, the submodules might not have been cloned.
+> To fix: navigate to /persistent (```cd /persistent```) and init the submodules  (```git submodule update --init --recursive```);
+
 2. Execute the script.
 
 ``` bash
