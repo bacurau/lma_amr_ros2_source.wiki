@@ -35,7 +35,7 @@ sudo reboot
 
 1. Navigate to lma_amr_ros2_source/src.
 ```bash
-cd lma_amr_ros2_source/src/scripts
+cd lma_amr_ros2_source/scripts
 ```
 2. Execute the script.
 
