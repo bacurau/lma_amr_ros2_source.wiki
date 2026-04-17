@@ -40,7 +40,7 @@ cd lma_amr_ros2_source/scripts
 2. Execute the script.
 
 ``` bash
-./main.sh
+./main.bash
 ```
 > [!NOTE]
 > The script installs de ros2 dependencies (including micro-ROS) builds and runs the project with 
