@@ -51,6 +51,9 @@ sudo ufw status verbose
 <img width="949" height="98" alt="image" src="https://github.com/user-attachments/assets/f5adae5d-2af6-4b9b-b5f2-39de289bc474" />
 
 
+> [!IMPORTANT]
+> Your IPs and ports might be different, please check your setup in the velodyne interface.
+
 Now, add 2 rules to your ufw:
 
   9.1. Allows enp2s0 (ethernet cable) communication from the ipv4: 192.200.253.202 and port 2368 to the ip 192.200.253.14 and port 2369 with udp.
