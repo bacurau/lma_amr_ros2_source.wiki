@@ -20,3 +20,6 @@ git switch docker_draft
 ```
 
 To properly set up and build the docker, please follow the instructions at https://github.com/bacurau/lma_amr_ros2_docker_environment.
+
+> [!NOTE]
+> The instructions might be in a branch called docker_draft.
