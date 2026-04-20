@@ -1,33 +1,3 @@
-## For first time users
-
-When running the code for the first time, the IMU sub module can return the following error: _No MTi device found_. This happens because your user does not have permission to read and write in the IMU port.
-The documentation for the sub module explains how to fix it (<https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client/tree/main>), but we will repeat this information here.
-
-Most common solution:
-
-1. Check if your user is in the dialout group. This command shows all groups the user belongs to.
-
-```bash
-groups $USER
-```
-
-> [!NOTE]
-> The variable $USER can be empty, so you should run the command `echo $USER` in the terminal
-> to check if the variable is not empty.
-
-     
-2. If not, add your user to it.
-
-```bash
-sudo usermod -G dialout -a $USER
-```
-
-3. Reboot your computer
-
-```bash
-sudo reboot
-```
-
 ## Executing the code
 
 > [!WARNING]
@@ -49,7 +19,7 @@ cd /persistent/scripts
 ```
 > [!NOTE]
 > The script installs de ros2 dependencies (including micro-ROS) builds and runs the project with 
-> ros2 launch amr_launch amr_launch.py. The scripts are commented, so check them for more details.
+> ```ros2 launch amr_launch amr_launch.py```. The scripts are commented, so check them for more details.
 
 
 3. Change the ROS2 domain id to 25 in a new terminal which will allow you to see the topics.
@@ -96,3 +66,36 @@ sudo apt install stlink-tools
 ```
 
 After installing the package, restart the computer and try flashing the firmware again.
+
+
+### Troubleshooting: _No MTi device found_
+
+When running the code for the first time, the IMU sub module can return the following error: _No MTi device found_. This happens because your user does not have permission to read and write in the IMU port.
+The documentation for the sub module explains how to fix it (<https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client/tree/main>), but we will repeat this information here.
+
+Most common solution:
+
+1. Check if your user is in the dialout group. This command shows all groups the user belongs to.
+
+```bash
+groups $USER
+```
+
+> [!NOTE]
+> The variable $USER can be empty, so you should run the command `echo $USER` in the terminal
+> to check if the variable is not empty.
+
+     
+2. If not, add your user to it.
+
+```bash
+sudo usermod -G dialout -a $USER
+```
+
+3. Reboot your computer
+
+```bash
+sudo reboot
+```
+
+
