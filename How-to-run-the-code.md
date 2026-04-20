@@ -41,7 +41,7 @@ ros2 topic list # to see the current topics.
 
 
 
-
+## Summary
 
 This image shows a simplified version of the sequence you should have followed.
 
