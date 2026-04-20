@@ -81,7 +81,9 @@ sudo ufw allow in on enp2s0 from 192.200.253.204 port 2368 to 192.200.253.14 por
 
 If no data appeared after applying the filters, try the filter  ```eth.src_resolved ~ "velodyne"```. 
 If none of the filters work, there can be 2 problems: 
-1- ethernet or power cables are not properly connected to the velodyne. Try to disconnect and connect the ethernet cable. Try switching the pluged cables as well. The ethernet cable, pluged to the velodyne, might not be pluged to the switch. 2- Ip was not configured properly. Go to [Troubleshooting: Fixing Ethernet configuration](#Troubleshooting:-fixing-ethernet-configuration) 
+
+1. ethernet or power cables are not properly connected to the velodyne. Try to disconnect and connect the ethernet cable. Try switching the pluged cables as well. The ethernet cable, pluged to the velodyne, might not be pluged to the switch. 
+2. Ip was not configured properly. Go to [Troubleshooting: Fixing Ethernet configuration](#Troubleshooting:-fixing-ethernet-configuration) 
 
 
 
