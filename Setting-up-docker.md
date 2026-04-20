@@ -19,4 +19,4 @@ git switch docker_draft
  git clone --recurse-submodules git@github.com:bacurau/lma_amr_ros2_source.git persistent 
 ```
 
-To properly set up the docker, follow the instructions at https://github.com/bacurau/lma_amr_ros2_docker_environment.
+To properly set up and build the docker, please follow the instructions at https://github.com/bacurau/lma_amr_ros2_docker_environment.
