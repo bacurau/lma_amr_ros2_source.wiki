@@ -15,14 +15,6 @@
 
 <img width="1529" height=“797” alt="Screenshot from 2026-04-09 11:34:16" src="https://github.com/user-attachments/assets/d7104720-8544-438e-bf4c-a286eb7093f6" />
 
-
-> [!IMPORTANT]
-> You will apply 2 filters to view the data from the Velodynes. If they do not appear, try the filter  ```eth.src_resolved ~ "velodyne"```. 
-> If none of the filters work, there can be 2 problems: 
-> 1- ethernet or power cables are not properly connected to the velodyne. Try to disconnect and connect the ethernet cable. Try switching the pluged cables as well. The ethernet cable, pluged to the velodyne, might not be pluged to the switch.
-> 2- Ip was not configured properly. Go to [Fixing Ethernet Configuration](#fixing-ethernet-configuration) 
-
-
 6. We have 2 Velodynes. To verify that the first Velodyne is sending data, add the filter
      ``` eth.src_resolved ~ "velodyne_38" ```
 
@@ -85,8 +77,15 @@ sudo ufw allow in on enp2s0 from 192.200.253.204 port 2368 to 192.200.253.14 por
 > Example: ``` sudo ufw delete 1 ```.
 
 
+## Troubleshooting: Wireshark Filters
 
-## Fixing Ethernet configuration
+If no data appeared after applying the filters, try the filter  ```eth.src_resolved ~ "velodyne"```. 
+If none of the filters work, there can be 2 problems: 
+1- ethernet or power cables are not properly connected to the velodyne. Try to disconnect and connect the ethernet cable. Try switching the pluged cables as well. The ethernet cable, pluged to the velodyne, might not be pluged to the switch. 2- Ip was not configured properly. Go to [Troubleshooting: Fixing Ethernet configuration](#Troubleshooting:-fixing-ethernet-configuration) 
+
+
+
+## Troubleshooting: Fixing Ethernet configuration
 It is possible that the connection to Velodyne was not established automatically. 
 
 In the wireshark program, you might see the message "Who has 192.200.253.14? Tell 192.200.253.204". This means that the sensor (ip:192.200.253.204) is looking for the ip:192.200.253.14 address to communicate with. The second ip (192.200.253.14) should be the computer ethernet ip. 
