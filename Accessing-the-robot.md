@@ -1,4 +1,7 @@
-# Accessing the robot
+You need to do 3 things to run the ros2 project.
+1. Access the robot: this page.
+2. Setup a docker container inside the robot and clone this repository inside of it: [Setting up docker](#Setting-up-docker).
+3. Run the code inside the docker container: [How to run the code](#How-to-run-the-code)
 
 
 ## SSH
@@ -72,4 +75,7 @@ The user can access the robot using Anydesk, allowing the user to use a graphica
 
 > [!WARNING]
 > Every type of access (ssh or Anydesk) needs the laptop's password. At this point in time, the ip, anydesk address and laptop password will not be written here, as this is sensible information. Future discussions might overturn this decision. 
- 
+
+
+
+
