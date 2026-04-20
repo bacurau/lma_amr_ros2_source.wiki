@@ -17,6 +17,9 @@ cd /persistent/scripts
 ``` bash
 ./main.bash
 ```
+
+The docker password is ```amr```.
+
 > [!NOTE]
 > The script installs de ros2 dependencies (including micro-ROS) builds and runs the project with 
 > ```ros2 launch amr_launch amr_launch.py```. The scripts are commented, so check them for more details.
