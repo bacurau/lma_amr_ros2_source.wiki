@@ -30,7 +30,7 @@
 
 
 > [!NOTE]
-> This link is about filter https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html, but a lot of information is missing.
+> This link is about filters https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html, but a lot of information is missing.
 
 
 
