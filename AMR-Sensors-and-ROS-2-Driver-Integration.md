@@ -486,43 +486,8 @@ Example:
 ros2 launch amr_sensors velodyne_launch.py
 ```
 
-### Troubleshooting
-
-If you are receiving the error ``` Velodyne poll timeout() ``` or no data is arriving, this might mean that the firewall (ufw) is blocking the sensor data. First, check if ufw is active and what rules are being applied.
-
-1.
-
-```
-sudo ufw status verbose
-```
-<img width="949" height="98" alt="image" src="https://github.com/user-attachments/assets/f5adae5d-2af6-4b9b-b5f2-39de289bc474" />
-
-
-Now, add 2 rules to your ufw:
-
-  2. Allows enp2s0 (ethernet cable) communication from the ipv4: 192.200.253.202 and port 2368 to the ip 192.200.253.14 and port 2369 with udp.
-
-```
- sudo ufw allow in on enp2s0 from 192.200.253.202 port 2368 to 192.200.253.14 port 2369 proto udp
-```
-  3. Allows enp2s0 (ethernet cable) communication from the ipv4: 192.200.253.204 and port 2368 to the ip 192.200.253.14 and port 2370 with udp.
-```
-sudo ufw allow in on enp2s0 from 192.200.253.204 port 2368 to 192.200.253.14 port 2370 proto udp
-```
-
-<img width="942" height="200" alt="image" src="https://github.com/user-attachments/assets/9548a962-52e7-4e30-94df-6edcddc103f4" />
- 
-
-> [!NOTE]
-> If none of these rules work, you can deactivate the firewall with ``` ufw disable ``` to see if it works. This is not recommended. However, 
-> if it works, check if the IPV4s match the correct ones (the IPV4s values might have changed) and check if some added rule is not blocking 
-> this traffic.
-> To reactivate the firewall: ``` ufw enable ```.
-
-> [!NOTE]
-> To delete a rule, check their numbers with ```sudo ufw status numbered ``` and then ``` sudo ufw delete $RULE_NUMBER ```.
-> Example: ``` sudo ufw delete 1 ```.
-
+### Troubleshooting: _Velodyne poll timeout()_
+Go to the page [Setting up the velodynes](#Setting-up-the-velodynes) and check the setup for the firewall ufw.
 
 
 
