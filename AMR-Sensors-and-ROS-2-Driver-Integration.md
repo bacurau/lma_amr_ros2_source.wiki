@@ -406,15 +406,18 @@ Example of the node creation:
 
 First, setup the internet configurations for the velodyne. Access [Setting up the velodynes](Setting-up-the-velodynes).
 
-### 🔧 Build Instructions for single velodyne
-In the current version, the velodyne was added as a submodule to the project. 
-
+### 🔧 Build Instructions
 1. **Add the Driver as a Submodule**
    ```bash
    cd ./lma_amr_ros2_source/src/amr_sensors
    git submodule add https://github.com/ros-drivers/velodyne.git
    ```
-2. Change the configurations in the file velodyne/velodyne/launch/VLP16-velodyne_driver_node-params.yaml.
+
+#### Single velodyne
+In the current version, the velodyne was added as a submodule to the project. 
+
+
+1. Change the configurations in the file velodyne/velodyne/launch/VLP16-velodyne_driver_node-params.yaml.
 The important parameters are: 
 
 - device_ip: ipv4 of a velodyne
@@ -446,14 +449,10 @@ velodyne_driver_node:
 ros2 launch velodyne velodyne-all-nodes-VLP16-launch.py
 ```
 
-### 🔧 Build Instructions for multiple velodynes
+#### Multiple velodynes
 In our project, we have 2 velodynes. This is how it was set up:
-1. **Add the Driver as a Submodule**
-   ```bash
-   cd ./lma_amr_ros2_source/src/amr_sensors
-   git submodule add https://github.com/ros-drivers/velodyne.git
-   ```
-2. Make n copies of the file velodyne/velodyne/launch/VLP16-velodyne_driver_node-params.yaml and change the configuration for each one.
+
+1. Make 2 copies of the file velodyne/velodyne/launch/VLP16-velodyne_driver_node-params.yaml and change the configuration for each one.
 Each copy should be inserted in amr_sensors/amr_sensors/param/. The important parameters are: 
 
 - device_ip: ipv4 of a velodyne
