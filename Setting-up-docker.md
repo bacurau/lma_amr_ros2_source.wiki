@@ -1,10 +1,22 @@
-Clone the repository https://github.com/bacurau/lma_amr_ros2_docker_environment/tree/docker_draft, and then clone this repo inside of it.
+1. Clone the docker repository.
 
-```bash
- git clone --recurse-submodules git@github.com:bacurau/lma_amr_ros2_source.git persistent 
+```
+git clone git@github.com:bacurau/lma_amr_ros2_docker_environment.git
 ```
 
-> [!IMPORTANT]  
-> You should clone lma_amr_ros2_source inside of lma_amr_ros2_docker_environment. If this was already done, you just need to build and enter the docker container.
+2. Navigate to it.
+```
+cd lma_amr_ros2_docker_environment/
+```
+3. If docker draft is not merged to main, change branch to docker draft.
+
+``` 
+git switch docker_draft
+ ``` 
+
+4. Clone this repository with its submodules.
+```
+ git clone --recurse-submodules git@github.com:bacurau/lma_amr_ros2_source.git persistent 
+```
 
 To properly set up the docker, follow the instructions at https://github.com/bacurau/lma_amr_ros2_docker_environment.
