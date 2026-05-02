@@ -18,7 +18,7 @@ We are developing a slow autonomous mobile vehicle using ros2.
 
 ## How it is being developed
  
-A branch called core was created with the basic elements of the software. In this case, the sub modules responsible for creating a bridge between the sensors drivers and ros2 and **basic functionalities to be determined**. See the image below.
+A branch called sensor_submodules was created with the basic elements of the software. In this case, the sub modules responsible for creating a bridge between the sensors drivers and ros2 and **basic functionalities to be determined**. See the image below.
 
 ![core](https://github.com/user-attachments/assets/c0f7b126-b67a-4b52-b9b0-9d7bbd95c2b3)
 
