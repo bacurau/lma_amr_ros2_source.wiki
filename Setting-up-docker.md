@@ -16,7 +16,7 @@ git switch docker_draft
 
 4. Clone this repository with its submodules.
 ```
- git clone --recurse-submodules git@github.com:bacurau/lma_amr_ros2_source.git persistent 
+ git clone --recurse-submodules -b sensors_submodules git@github.com:bacurau/lma_amr_ros2_source.git persistent 
 ```
 
 To properly set up and build the docker, please follow the instructions at https://github.com/bacurau/lma_amr_ros2_docker_environment.
