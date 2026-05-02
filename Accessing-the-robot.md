@@ -34,7 +34,7 @@ ssh lma@ip_shown_on_tailscale
 
 Example:
 ```bash
-ssh lma@92.145.85.61
+ssh lma@12.345.67.89
 ```
 
 ### Accessing via Vscode 
@@ -61,7 +61,7 @@ ssh lma@ip_shown_on_tailscale
 ```
 Example:
 ```bash
-ssh lma@92.145.85.61
+ssh lma@12.345.67.89
 ```
 
 ## Anydesk
@@ -74,7 +74,7 @@ The user can access the robot using Anydesk, allowing the user to use a graphica
 
 
 > [!WARNING]
-> Every type of access (ssh or Anydesk) needs the laptop's password. At this point in time, the ip, anydesk address and laptop password will not be written here, as this is sensible information. Future discussions might overturn this decision. 
+> Every type of access (ssh or Anydesk) needs the laptop's password. At this point in time, the ip, anydesk address and laptop password will not be written here, as this is sensible information. 
 
 
 
