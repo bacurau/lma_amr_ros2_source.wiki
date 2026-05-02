@@ -416,9 +416,8 @@ First, setup the internet configurations for the velodyne. Access [Setting up th
 #### Single velodyne
 In the current version, the velodyne was added as a submodule to the project. 
 
-
-1. Change the configurations in the file velodyne/velodyne/launch/VLP16-velodyne_driver_node-params.yaml.
-The important parameters are: 
+1. Make a copy of the file velodyne/velodyne/launch/VLP16-velodyne_driver_node-params.yaml and change the configuration.
+This copy should be inserted in amr_sensors/amr_sensors/param/. The important parameters are: 
 
 - device_ip: ipv4 of a velodyne
 - port: udp port to be used
@@ -443,11 +442,15 @@ velodyne_driver_node:
         timestamp_first_packet: false
 ```
 
-3. Launch the ros2 file velodyne/velodyne/launch/velodyne-all-nodes-VLP16-launch.py. This is the file because we are using Velodyne Puck Lite.
+
+2. Make a copy of the launch file velodyne/velodyne/launch/velodyne-all-nodes-VLP16-launch.py and change the parameters file name inside the launch file.
+
+3. Run the launch file. Example:
 
 ```
-ros2 launch velodyne velodyne-all-nodes-VLP16-launch.py
+ros2 launch amr_sensors my_copy_of_velodyne-all-nodes-VLP16-launch.py
 ```
+
 
 #### Multiple velodynes
 In our project, we have 2 velodynes. This is how it was set up:
