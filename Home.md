@@ -30,8 +30,7 @@ This can be made clear looking at the picture of _Source_, in which all new bran
 
 ## Current structure
 
-<img width="980" height="840" alt="amr_diagram" src="https://github.com/user-attachments/assets/54268e2b-4e6a-4633-9400-9572ed6d919e" />
-<img width="1272" height="914" alt="image" src="https://github.com/user-attachments/assets/7e27e0d9-0431-4e46-ae19-71af83d43f5c" />
+<img width="1049" height="866" alt="image" src="https://github.com/user-attachments/assets/194a53a0-c634-4b68-b2d4-c6a506cf8e0d" />
 
 ## How to navigate this wiki
 
