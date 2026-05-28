@@ -23,7 +23,7 @@
 
 
 7. To verify that the second Velodyne is sending data, modify the filter to
-     ```eth.src_resolved ~ “velodyne_10”```
+     ```eth.src_resolved ~ "velodyne_10"```
 
 
 <img width="975" height="574" alt="Screenshot from 2026-04-09 11-18-07" src="https://github.com/user-attachments/assets/3821a059-e57f-418a-8fe7-980fa593e394" />
