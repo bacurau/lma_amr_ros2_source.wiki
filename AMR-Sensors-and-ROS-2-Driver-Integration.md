@@ -404,6 +404,9 @@ Example of the node creation:
 
 ## :cyclone: Velodyne Puck Lite driver (`velodyne`)
 
+> [!WARNING]
+> The back left velodyne is not working, even though the error is ```velodyne poll timeout```, the solution presented on this wiki has not worked.
+
 First, setup the internet configurations for the velodyne. Access [Setting up the velodynes](Setting-up-the-velodynes).
 
 ### 🔧 Build Instructions
