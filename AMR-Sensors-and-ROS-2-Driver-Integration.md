@@ -7,6 +7,7 @@ This module handles integration and configuration of LiDAR and IMU sensors for a
 - **SICK LiDAR**: via [`sick_scan_xd`](https://github.com/SICKAG/sick_scan_xd)
 - **XSENS IMU**: via [`xsens`](https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client)
 - **Velodyne Puck Lite**: via [`velodyne`](https://github.com/ros-drivers/velodyne)
+- **Marvelmind Indoor GPS**: via [`marvelmind_ros2`](https://github.com/MarvelmindRobotics/marvelmind_ros2_upstream) and [`marvelmind_ros2_msgs`](https://github.com/MarvelmindRobotics/marvelmind_ros2_msgs_upstream)
 
 ---
 
