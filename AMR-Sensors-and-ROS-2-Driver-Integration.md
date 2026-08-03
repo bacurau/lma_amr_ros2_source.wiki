@@ -493,6 +493,71 @@ Example:
 ros2 launch amr_sensors velodyne_launch.py
 ```
 
+
+
+## Marvelmind driver (`marvelmind_ros2_msgs` and `https://github.com/MarvelmindRobotics/marvelmind_ros2_upstream`)
+
+### Marvelind own program (outside of ros2)
+
+1- Test if your marvelmind setup is working outside of ros2. Access the [download page](https://marvelmind.com/download/) and dowload the latest marvelmind [program](https://marvelmind.com/pics/marvelmind_SW.zip).
+
+2- Navigate to the dashboard folder. ``marvelmind_SW/01_Dashboard/02_linux``
+
+3. Read the instructions, ``dashboard_linux_manual_v2019_05_14.pdf and '!_Readme_dashboard_linux.txt'``. The name of the file might change.
+
+This is a copy and paste of the instructions present in the pdf file.
+
+**Product overview**
+
+This is the Linux version of Dashboard, which was originally written for Windows environment and then
+re-written and ported to Linux.
+Tested on:
+1. Operating system: Ubuntu 16.04;
+CPU: Intel Core i5 3.1 GHz
+2. Operating system: Raspbian (2018-11-13-raspbian-stretch-full);
+Platform: Raspberry Pi 3 Model B+
+Installation
+
+- Download latest Marvelmind software package. Copy Dashboard and Dashboard API to directory
+that you will use for the program. Note the Linux version is provided for two hardware platforms:
+x86 (most of laptops based on Intel or AMD CPU) and arm (for example, single-board computers
+like Raspberry PI)
+- Copy library libdashapi.so to the directory /usr/local/lib by executing command sudo cp
+libdashapi.so /usr/local/lib in terminal opened in directory with libdashapi.so. After that, execute
+sudo ldconfig in terminal.
+- May be you will need to give rights for your user to access serial port by adding him to dialout
+group:
+  - Execute in terminal: sudo adduser $USER dialout
+  - Add to the directory /etc/udev/rules.d file “99-tty.rules” with following content:
+       
+       #Marvelmind serial port rules
+       KERNEL==”ttyACM0”,GROUP=”dialout”,MODE=”666”
+
+
+- Before running Dashboard you may need to setup permissions: sudo chmod 0777
+./dashboard_x86 or sudo chmod 0777 ./dashboard_arm , depending of your hardware;
+
+Now you shall be able to use the Dashboard
+Known limitations
+
+- High CPU load. This may cause reduced tracking update rate and slower response on user actions
+like pushing buttons. To avoid CPU overload, don’t use ‘Dots timeout’ setting more than 50;
+- Some of captions on user interface items (buttons, windows titles etc) may be partially invisible
+because of too large size;
+- Connecting to modem or beacon via USB may take up to 30 seconds because of delayed
+appearing of the serial port in the system;
+- In checked state devices buttons may have checkbox filled with orange. It is not warning. Color of
+the checkboxes and some other GUI items depend of color scheme of your operating system.
+Linux version of Dashboard was not so well tested as Windows version and may include more limitations
+than described. If you find more limitations or issues, please send us message to info@marvelmind.com
+
+
+3- Run the dashboard.
+<img width="1915" height="1048" alt="image" src="https://github.com/user-attachments/assets/1ba16cfe-f251-42a0-adcd-2ff477525eb4" />
+
+
+
+
 ### Troubleshooting: _Velodyne poll timeout()_
 Go to the page [Setting up the velodynes](#Setting-up-the-velodynes) and check the setup for the firewall ufw.
 
@@ -526,6 +591,11 @@ lma_amr_ros2_source/src/amr_sensors/
 └── Xsens_MTi_ROS_Driver_and_Ntrip_Client ← Git submodule
 ```
 ---
+
+
+
+
+
 
 ## ✅ Notes
 
