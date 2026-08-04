@@ -46,30 +46,43 @@ The firmware might be outdated. You will need to update the firmware in each bea
 
 
 6. Click to update the firmware.
-7. **For the beacons only from this step forward.** Choose 1 beacon to be a mobile one.
+7. **For the beacons only from this step forward.** Choose a unique device address for each beacon
+
+<img width="435" height="419" alt="image" src="https://github.com/user-attachments/assets/2c9de671-ac1d-4f2f-8822-c9802cb5aa58" />
+
+8. Choose 1 beacon to be a mobile one.
 
 <img width="422" height="152" alt="image" src="https://github.com/user-attachments/assets/bde8f412-0ed1-441b-a91c-3ce9f612f7fa" />
 
 You should see on the bottom left corner something like this.
 <img width="107" height="21" alt="image" src="https://github.com/user-attachments/assets/7f659655-6ffd-4489-85a6-d5867495e867" />
 
-8. For all the other beacons. 
+9. All the other beacons are fixed. 
 
 <img width="420" height="144" alt="image" src="https://github.com/user-attachments/assets/57833ffd-4ed7-4ee1-a3e5-058bb5644e84" />
 
 <img width="185" height="73" alt="image" src="https://github.com/user-attachments/assets/3aa7ef4e-b097-4631-8ade-a6f2e609cbb9" />
 
-
 > [!NOTE]
 > For mobile beacons the name is Hedge$device_address-d.
-> For fixed beaconds the name is Beacon$device_address-d.
+> For fixed beacons the name is Beacon$device_address-d.
+
+10. Click to write changes or write all.
+
+<img width="428" height="101" alt="image" src="https://github.com/user-attachments/assets/fec8be81-cdbe-4897-a1fa-dd04b327c43f" />
+
+## Placing the beacons and modem.
+
+Now that you have download the dashboard, updated the firmware and setup the beacons and modem, you can place them in the real world. You need to charge the beacons and the battery in some of them is dead, so you will need a portable charger as well.
+
+ This manual presents multiple options of placement, but i would suggest trying 01b for starters, even though is 2d.
+[Marvelmind_Robotics_ENG_placement_manual.pdf](https://github.com/user-attachments/files/30709019/Marvelmind_Robotics_ENG_placement_manual.pdf)
 
 
-## Setup of beacons and modem
 
-Now that you have download the dashboard and update the firmware you can place the beacons and modem.
+## Other information can be found at
 
-1. Charge the beacons and portable chargers. The battery in some of them is dead, so you will need a portable charger attached to it.
-2. Turn on the beacons and allow hex programming.
+- [architectures_comparison.pdf](https://github.com/user-attachments/files/30709128/architectures_comparison.pdf)
+- [marvelmind_navigation_system_manual.pdf](https://github.com/user-attachments/files/30709132/marvelmind_navigation_system_manual.pdf)
 
-<img width="98" height="119" alt="image" src="https://github.com/user-attachments/assets/5d2a5749-9233-4540-b372-a0540172b96f" />
+
