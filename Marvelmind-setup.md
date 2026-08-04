@@ -1,8 +1,8 @@
-**This page is dedicated to explaining how to download marvelmind software, how to setup the beacons and modem and how to place everything. You should test marvelmind with its dashboard before trying the ros2 driver.**
+**This page is dedicated to explaining how to download marvelmind software, how to setup the beacons and modem and how to place everything. You should test marvelmind with its dashboard bef>
 
 ## Downloading the dashboard
 
-1. Access the [download page](https://marvelmind.com/download/) and dowload the latest marvelmind [program](https://marvelmind.com/pics/marvelmind_SW.zip). If the link is not working, just search marvelmind and go to dowload pages.
+1. Access the [download page](https://marvelmind.com/download/) and dowload the latest marvelmind [program](https://marvelmind.com/pics/marvelmind_SW.zip). If the link is not working, just >
 
 2. Navigate to the dashboard folder. ``marvelmind_SW/01_Dashboard/02_linux``
 
@@ -10,7 +10,7 @@
 3. Read and execute the instructions in ``dashboard_linux_manual_v2019_05_14.pdf and '!_Readme_dashboard_linux.txt'``. The name of the file might change.
 
 > [!WARNING]
-> You should the instructions present in your download. If they are absent, you can use the following pdf and txt files as a reference, but the instructions might have changed with new versions.
+> You should the instructions present in your download. If they are absent, you can use the following pdf and txt files as a reference, but the instructions might have changed with new vers>
 
 [dashboard_linux_manual_v2019_05_14.pdf](https://github.com/user-attachments/files/30705550/dashboard_linux_manual_v2019_05_14.pdf)
 
@@ -36,9 +36,9 @@ The firmware might be outdated. You will need to update the firmware in each bea
 <img width="589" height="60" alt="image" src="https://github.com/user-attachments/assets/0a2c3c2e-495b-419c-91f7-66cf4e675328" />
 
 
-5. Choose the correct file. We are using NIA architecture. 
- - Modem: ``marvelmind_SW/02_Modem_hw51/Modem_hw51_915_NIA.hex``. 
- - Beacon: ``marvelmind_SW/04_Super_Beacon/Super_Beacon_1_2_3_915_NIA.hex``. 
+5. Choose the correct file. We are using NIA architecture.
+ - Modem: ``marvelmind_SW/02_Modem_hw51/Modem_hw51_915_NIA.hex``.
+ - Beacon: ``marvelmind_SW/04_Super_Beacon/Super_Beacon_1_2_3_915_NIA.hex``.
 
 > [!NOTE]
 > It usually opens the correct folder for the object you have plugged in (beacon or modem) and then you just choose the right file.
@@ -49,6 +49,3 @@ The firmware might be outdated. You will need to update the firmware in each bea
 2. Turn on the beacons and allow hex programming.
 
 <img width="98" height="119" alt="image" src="https://github.com/user-attachments/assets/5d2a5749-9233-4540-b372-a0540172b96f" />
-
-
-
