@@ -43,6 +43,11 @@ The firmware might be outdated. You will need to update the firmware in each bea
 > [!NOTE]
 > It usually opens the correct folder for the object you have plugged in (beacon or modem) and then you just choose the right file.
 
+
+6. Click to update the firmware.
+
+
+
 ## Setup of beacons and modem
 
 1. Charge the beacons and portable chargers. The battery in some of them is dead, so you will need a portable charger attached to it.
