@@ -268,7 +268,7 @@ ros2 launch amr_sensors velodyne_launch.py
 Go to the page [Setting up the velodynes](#Setting-up-the-velodynes) and check the setup for the firewall ufw.
 
 
-## :world_map: Marvelmind driver (`marvelmind_ros2_msgs` and `https://github.com/MarvelmindRobotics/marvelmind_ros2_upstream`)
+## :world_map: Marvelmind driver (`marvelmind_ros2_msgs` and `marvelmind_ros2`)
 
 First, access the page [Marvelmind setup](Marvelmind-setup) to configure the marvelmind setup. Then, comeback to this page.
 
