@@ -261,11 +261,23 @@ ros2 launch amr_sensors velodyne_launch.py
 
 First, access the page [Marvelmind setup](Marvelmind-setup) to configure the marvelmind setup. Then, comeback to this page.
 
+The integration between ros2 and marvelmind is clearly explained in https://marvelmind.com/downloads/marvelmind_ROS2.pdf. If the link is not working use this file: [marvelmind_ROS2.pdf](https://github.com/user-attachments/files/30941792/marvelmind_ROS2.pdf). This file also explains what some of the topics are, but not all of them.
 
-
+> [!NOTE]
+> If you are using 2 mobile beacons, you will see the topic _hedge_pos_ang_ change the address between the 2 beacons.
 
 ### Troubleshooting: _Velodyne poll timeout()_
 Go to the page [Setting up the velodynes](#Setting-up-the-velodynes) and check the setup for the firewall ufw.
+
+### Troubleshooting: _Error: unable to open serial connection (possibly serial port is not available)_
+
+You can encounter this error:
+
+<img width="1110" height="190" alt="image" src="https://github.com/user-attachments/assets/634e76d7-cfd3-4659-bd95-7423e03d85fd" />
+
+This is can be caused by 2 issues:
+1. Not giving proper permissions to access the port being used by marvelmind. Solutions: Add user to dialout group (linux) or give temporary permission with ``` chmod 0777 /dev/ttyACM0```. Your port might not be ttyACM0.
+2. The port is not /dev/ttyACM0. Solution: Change the port name in the config file (marvelmind/src/marvelmind_ros2_upstream/config/marvelmind_ros2_config.yaml). Parameters to change: marvelmind_ros2.ros__parameters.marvelmind__tty_filename and marvelmind_api_ros2.ros__parameters.marvelmind__tty_filename.
 
 
 
