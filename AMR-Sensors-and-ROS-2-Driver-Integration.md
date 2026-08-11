@@ -497,6 +497,8 @@ ros2 launch amr_sensors velodyne_launch.py
 
 ## Marvelmind driver (`marvelmind_ros2_msgs` and `https://github.com/MarvelmindRobotics/marvelmind_ros2_upstream`)
 
+First, access the page [Marvelmind setup](Marvelmind-setup) to configure the marvelmind setup. Then, comeback to this page.
+
 
 
 
