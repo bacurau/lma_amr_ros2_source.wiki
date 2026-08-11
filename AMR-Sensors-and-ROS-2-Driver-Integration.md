@@ -276,7 +276,7 @@ You can encounter this error:
 <img width="1110" height="190" alt="image" src="https://github.com/user-attachments/assets/634e76d7-cfd3-4659-bd95-7423e03d85fd" />
 
 This is can be caused by 2 issues:
-1. Not giving proper permissions to access the port being used by marvelmind. Solutions: Add user to dialout group (linux) or give temporary permission with ``` chmod 0777 /dev/ttyACM0```. Your port might not be ttyACM0.
+1. Not giving proper permissions to access the port being used by marvelmind. Solutions: Add user to dialout group (linux) or give temporary permission with ```chmod 0777 /dev/ttyACM0```. Your port might not be ttyACM0.
 2. The port is not /dev/ttyACM0. Solution: Change the port name in the config file (marvelmind/src/marvelmind_ros2_upstream/config/marvelmind_ros2_config.yaml). Parameters to change: marvelmind_ros2.ros__parameters.marvelmind__tty_filename and marvelmind_api_ros2.ros__parameters.marvelmind__tty_filename.
 
 
