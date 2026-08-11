@@ -87,6 +87,14 @@ Now that you have download the dashboard, updated the firmware and setup the bea
 
 
 
+## Tips
+
+1. Take a duck tape and glue the marvelmind in high positions.
+2. You can use 2 mobile beacons to get yaw orientation. This link 
+
+https://marvelmind.com/video/precise-pitch-yaw-roll-indoor-positioning/
+
+
 ## Other information can be found at
 
 - [architectures_comparison.pdf](https://github.com/user-attachments/files/30709128/architectures_comparison.pdf)
