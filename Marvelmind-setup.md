@@ -11,7 +11,7 @@
 3. Read and execute the instructions in ``dashboard_linux_manual_v2019_05_14.pdf and '!_Readme_dashboard_linux.txt'``. The name of the file might change.
 
 > [!WARNING]
-> You should the instructions present in your download. If they are absent, you can use the following pdf and txt files as a reference, but the instructions might have changed with new versions.
+> You should read the instructions present in your download. If they are absent, you can use the following pdf and txt files as a reference, but the instructions might have changed with new versions.
 
 [dashboard_linux_manual_v2019_05_14.pdf](https://github.com/user-attachments/files/30705550/dashboard_linux_manual_v2019_05_14.pdf)
 
