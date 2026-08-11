@@ -264,6 +264,8 @@ Example:
 ros2 launch amr_sensors velodyne_launch.py
 ```
 
+### Troubleshooting: _Velodyne poll timeout()_
+Go to the page [Setting up the velodynes](#Setting-up-the-velodynes) and check the setup for the firewall ufw.
 
 
 ## :world_map: Marvelmind driver (`marvelmind_ros2_msgs` and `https://github.com/MarvelmindRobotics/marvelmind_ros2_upstream`)
@@ -283,8 +285,6 @@ The integration between ros2 and marvelmind is clearly explained in https://marv
 > [!NOTE]
 > If you are using 2 mobile beacons, you will see the topic _hedge_pos_ang_ change the address between the 2 beacons.
 
-### Troubleshooting: _Velodyne poll timeout()_
-Go to the page [Setting up the velodynes](#Setting-up-the-velodynes) and check the setup for the firewall ufw.
 
 ### Troubleshooting: _Error: unable to open serial connection (possibly serial port is not available)_
 
