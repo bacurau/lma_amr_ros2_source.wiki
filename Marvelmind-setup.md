@@ -1,4 +1,5 @@
-**This page is dedicated to explaining how to download marvelmind software, how to setup the beacons and modem and how to place everything. You should test marvelmind with its dashboard **
+
+**This page is dedicated to explaining how to download marvelmind software, how to setup the beacons and modem and how to place everything. You should test marvelmind with its dashboard**
 
 ## Downloading the dashboard
 
