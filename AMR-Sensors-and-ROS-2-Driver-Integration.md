@@ -90,6 +90,15 @@ This internally invokes the `sick_generic_caller` node using both launch configu
 ## 🧭 XSENS IMU Driver (`xsens_mti_ros2_driver` and `ntrip`)
 The model being used is the MTi-680g.
 
+
+### Add the Driver as a Submodule
+
+   ```bash
+   cd ./lma_amr_ros2_source/src/amr_sensors
+   git submodule add https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client
+   ```
+
+
 ### 📦 Install Required Dependencies
 
 ```bash
@@ -260,6 +269,14 @@ ros2 launch amr_sensors velodyne_launch.py
 ## :world_map: Marvelmind driver (`marvelmind_ros2_msgs` and `https://github.com/MarvelmindRobotics/marvelmind_ros2_upstream`)
 
 First, access the page [Marvelmind setup](Marvelmind-setup) to configure the marvelmind setup. Then, comeback to this page.
+
+### Add the Drivers as Submodules
+
+   ```bash
+   cd ./lma_amr_ros2_source/src/amr_sensors
+   git submodule add https://github.com/MarvelmindRobotics/marvelmind_ros2_upstream
+   git submodule add https://github.com/MarvelmindRobotics/marvelmind_ros2_msgs_upstream
+   ```
 
 The integration between ros2 and marvelmind is clearly explained in https://marvelmind.com/downloads/marvelmind_ROS2.pdf. If the link is not working use this file: [marvelmind_ROS2.pdf](https://github.com/user-attachments/files/30941792/marvelmind_ROS2.pdf). This file also explains what some of the topics are, but not all of them.
 
