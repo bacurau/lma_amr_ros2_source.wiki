@@ -17,9 +17,11 @@
 
 [!_Readme_dashboard_linux.txt](https://github.com/user-attachments/files/30705553/_Readme_dashboard_linux.txt)
 
-4- Navigate to your processor correct folder. Example: ``marvelmind_SW/01_Dashboard/02_linux/x86/``
+4. Navigate to your processor correct folder. Example: ``marvelmind_SW/01_Dashboard/02_linux/x86/``
 
-5- Execute the marvelmind dashboard. ``./dashboard_x86``
+5. Give execution permission `` chmod +x ./dashboard_x86``.
+
+6. Execute the marvelmind dashboard. ``./dashboard_x86``.
 
 <img width="957" height="524" alt="image" src="https://github.com/user-attachments/assets/1ba16cfe-f251-42a0-adcd-2ff477525eb4" />
 
@@ -45,11 +47,15 @@ The firmware might be outdated. You will need to update the firmware in each bea
 > [!NOTE]
 > It usually opens the correct folder for the object you have plugged in (beacon or modem) and then you just choose the right file.
 
+> [!WARNING]
+> The dashboard might not recognize the device, close the dashboard, disconnect the device, plug it back on and reopen the dashboard.
+> This can take a couple of tries. 
 
 6. Click to update the firmware.
 7. **For the beacons only from this step forward.** Choose a unique device address for each beacon
 
-<img width="435" height="419" alt="image" src="https://github.com/user-attachments/assets/2c9de671-ac1d-4f2f-8822-c9802cb5aa58" />
+
+<img width="440" height="431" alt="device_adrress_marvelmind" src="https://github.com/user-attachments/assets/a0684e90-4ec3-4996-ba36-6179ef38c0fc" />
 
 8. Choose 1 beacon to be a mobile one.
 
