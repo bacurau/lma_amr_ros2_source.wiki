@@ -155,7 +155,7 @@ Example: ps -ef | grep p7/n7
 
 In this case, the $pid would be _503640_. That is, the pid of the $program_path we found earlier.
 
-3. Change the value of "program": to "$program_path" and "processId": to $pid in the "(Attach) ros2 debugger" configuration in launch.json file. The pattern is: __"$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".__ 
+3. Change the value of "program": to "$program_path" and "processId": to $pid in the "(Attach) ros2 debugger" configuration in the launch.json file. The pattern is: __"$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".__ 
 Example:
 - "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
 - "processId": "330657"
@@ -217,7 +217,7 @@ c_node = Node (
 
 ## VScode launch without server:(Launch without server) ros2 debugger
 
-1. Change the value of "program": to "$program_path" (path to your executable) in the launch.json file.
+1. Change the value of "program": to "$program_path" (path to your executable) in the launch.json file. The pattern is: "$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".
 Example:
 - "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
 
