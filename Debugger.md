@@ -1,6 +1,27 @@
 This page will teach you how to setup a debugger for ros2.
 
-**First of all, install gdb and gdbserver packages.**
+
+1. Install gdb and gdbserver packages. 
+
+2. Build your project with debug options.
+```
+colcon build --symlink-install --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
+```
+
+3. Source your project
+```
+. ./install/local_setup.bash
+``` 
+
+
+> [!IMPORTANT]  
+> The folder "$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name" will only be available after you build the ros2 project. However, you will have to build again
+> throught the changes made in the launch files, or use --symlink-install flag in the colcon build command. 
+
+
+
+4. You can debug using [Setup with Vscode](#setup-with-vscode) or using the [Setup with gdb terminal](#setup-with-gdb-terminal).
+
 
 
 ## Setup with Vscode
@@ -23,11 +44,9 @@ Example:
 4. The bellow json file has 3 configurations:
 
 - Attach: attach the debugger to a running ros2 node.
-- Launch: launch a ros2 node with the debugger.
-- Launch without server: **TO DO**
+- Launch: launch a ros2 node in debugger node with a gdbserver.
+- Launch without server: launch a ros2 node in debugger node without a gdbserver. Note: this approach will not work with ros2 launch files.
 
-
-Complete version:
 ```
 {
     "version": "0.2.0",
@@ -115,26 +134,18 @@ Complete version:
 
 - To use the attach configuration, go to [VSCode ROS2 debugger](#vscode-attach-attach-ros2-debugger).
 - To use launch with server, go to [VSCode launch debugger](#vscode-launch-launch-ros2-debugger-or-launch-without-server-ros2-debugger).
-- To use launch witthou server, go to [VSCode launch without server](#vscode-launch-without-serverlaunch-without-server-ros2-debugger).
+- To use launch without server, go to [VSCode launch without server](#vscode-launch-without-serverlaunch-without-server-ros2-debugger).
 
 
 
 ### Vscode attach: (Attach) ros2 debugger
 
-1. Build your project with debug options.
-```
-colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
-```
-
-2. Source your project
-```
-. ./install/local_setup.bash
-``` 
-
-3. Run your project.
 
 
-4. Find the $pid of the process.
+1. Run your ros2 project.
+
+
+2. Find the $pid of the process.
 ```
 ps -ef | grep $package_name/$name_of_executable
 ```
@@ -144,13 +155,13 @@ Example: ps -ef | grep p7/n7
 
 In this case, the $pid would be _503640_. That is, the pid of the $program_path we found earlier.
 
-5. Change the value of "program": to "$program_path" and "processId": to $pid in the "(Attach) ros2 debugger" configuration in launch.json file.
+3. Change the value of "program": to "$program_path" and "processId": to $pid in the "(Attach) ros2 debugger" configuration in launch.json file. The pattern is: __"$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".__ 
 Example:
 - "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
 - "processId": "330657"
 
 
-6. Click on the debugger extension, choose the attach launcher ((Attach) ros2 debugger) and click on the green play button.
+4. Click on the debugger extension, choose the attach launcher ((Attach) ros2 debugger) and click on the green play button.
 <img width="493" height="326" alt="image" src="https://github.com/user-attachments/assets/031407bd-b72c-41e2-acd4-c29c8d52d9d7" /> 
 
 > [!NOTE] 
@@ -162,7 +173,7 @@ Example:
 
 ### Vscode launch: (Launch) ros2 debugger
 
-1. Change the value of "program": to "$program_path" (path to your executable) in the launch.json file.
+1. Change the value of "program": to "$program_path" (path to your executable) in the launch.json file. The pattern is: __"$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".__ 
 Example:
 - "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
 
@@ -170,20 +181,9 @@ Example:
 
 #### Executing single node
 
-1. Build your project with debug options.
-```
-colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
-```
+1.  Run you executable with the command: ``` ros2 run --prefix "gdbserver localhost:3000" pkg_name executable_name ```. Example: ros2 run --prefix "gdbserver localhost:3000" p7 n7 
 
-2. Source your project
-```
-. ./install/local_setup.bash
-``` 
-
-    
-3.  Run you executable with the command: ``` ros2 run --prefix "gdbserver localhost:3000" pkg_name executable_name ```. Example: ros2 run --prefix "gdbserver localhost:3000" p7 n7 
-
-4. Choose the "(Launch) ros2 debugger" configuration and click the green play button.
+2. Choose the "(Launch) ros2 debugger" configuration and click the green play button.
             <img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/7df0c6b9-790a-42e5-a97a-a66c473557f9" />
 
 **------------------- Debugger is running------------------------**
@@ -204,8 +204,12 @@ c_node = Node (
         name='n5_de_fora',
  )
 ```
-3. Launch your ros2 project ``` ros2 launch pkg_name ros2_launcher_name ```
-4. Enter the debug extension, choose the configuration "(Launch) ros2 debugger" and click on the green play button.
+3.  Source your project
+```
+. ./install/local_setup.bash
+``` 
+4. Launch your ros2 project ``` ros2 launch pkg_name ros2_launcher_name ```
+5. Enter the debug extension, choose the configuration "(Launch) ros2 debugger" and click on the green play button.
 
 <img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/a6fc3020-dc73-46b9-a148-33e266e81ca6" />
 
@@ -217,21 +221,11 @@ c_node = Node (
 Example:
 - "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
 
-**To launch your ros2 project without a server, you have 1 option: [executing a single node]**
+**To launch your ros2 project without a server, you have 1 option: [Executing single node](#executing-single-node).**
 
 #### Executing single node
 
-1. Build your project with debug options.
-```
-colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
-```
-
-2. Source your project
-```
-. ./install/local_setup.bash
-``` 
-
-3. Choose the "(Launch without server) ros2 debugger" configuration and click the green play button.
+1. Choose the "(Launch without server) ros2 debugger" configuration and click the green play button.
 
 <img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/686f2fad-1f1d-44b2-9cd8-ed80cc25ce4d" />
     
@@ -239,7 +233,7 @@ colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
 **------------------- Debugger is running------------------------**
 
 
-## Manual setup using gdb directly on terminal
+# Setup With Gdb Terminal
 > [!TIP]
 > Good tutorials for gdb can be found in https://juraph.com/miscellaneous/ros2_and_gdb/ and https://beej.us/guide/bggdb/.
 
@@ -250,17 +244,19 @@ After the basic setup you have 2 options: to [launch a ros2 executable with the 
 
 ### Gdb terminal:launch
 
-4. Run the command:
+1. Run the command:
 ```
 gdb -tui $program_path
 ```
+The pattern for $program_path is: "$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".
+
 Example: gdb -tui /home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7
 
 **------------------- Debugger is running------------------------**
 
 ### Gdb terminal:attach
 
-4. Find the $pid of the process.
+1. Find the $pid of the process.
 ```
 ps -ef | grep $package_name/$name_of_executable
 ```
@@ -271,7 +267,7 @@ Example: ps -ef | grep p7/n7
 In this case, the $pid would be _503640_. That is, the pid of the $program_path we found earlier.
 
 
-5. Attach the gdb debugger to the process. You need "sudo" to attach to a running process.
+2. Attach the gdb debugger to the process. You need "sudo" to attach to a running process.
 ```
 sudo gdb -tui --pid="$choosen_pid"
 ```
@@ -320,4 +316,3 @@ del $number_of_the_breakpoint
 
 
 
-You can debug using [gdb directly on terminal](#manual-setup-using-gdb-directly-on-terminal) or using the [vscode interface](#manual-setup-using-gdb-with-vscode-interface).
