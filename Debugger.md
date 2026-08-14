@@ -113,8 +113,10 @@ Complete version:
 
 5. Find the path of the executable you want to debug and write it the variable "program". The pattern is: __"$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".__ Example: /home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7. You need to pass the full path. You can insert the value in the program variable for the 3 configurations.
 
-- To use the attach configuration, go to [Go to VSCode ROS2 debugger](#vscode-attach-attach-ros2-debugger).
-- To use launch and launch without servers configuration, go to [VSCode launch debugger](#vscode-launch-launch-ros2-debugger-or-launch-without-server-ros2-debugger).
+- To use the attach configuration, go to [VSCode ROS2 debugger](#vscode-attach-attach-ros2-debugger).
+- To use launch with server, go to [VSCode launch debugger](#vscode-launch-launch-ros2-debugger-or-launch-without-server-ros2-debugger).
+- To use launch witthou server, go to [VSCode launch without server](#vscode-launch-without-serverlaunch-without-server-ros2-debugger).
+
 
 
 ### Vscode attach: (Attach) ros2 debugger
@@ -158,12 +160,11 @@ Example:
 **------------------- Debugger is running------------------------**
 
 
-### Vscode launch: (Launch) ros2 debugger or (Launch without server) ros2 debugger
+### Vscode launch: (Launch) ros2 debugger
 
-1. Change the value of "program": to "$program_path" (path to your executable) in the launch.json file. For single executable without gdb server change the "(Launch) ros2 debugger" configuration. To use a gdb server or if you are using launch file change the  "(Launch without server) ros2 debugger" configuration.
+1. Change the value of "program": to "$program_path" (path to your executable) in the launch.json file.
 Example:
 - "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
-
 
 **To launch your ros2 project with the debugger, you have 2 options: [executing a single node](#executing-single-node) or [using a ros2 launch file](#using-a-ros2-launch-file)**
 
@@ -179,19 +180,10 @@ colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
 . ./install/local_setup.bash
 ``` 
 
-You have two options to execute a single node.
     
-- Without a server: Choose the "(Launch without server) ros2 debugger" configuration and click the green play button.
+3.  Run you executable with the command: ``` ros2 run --prefix "gdbserver localhost:3000" pkg_name executable_name ```. Example: ros2 run --prefix "gdbserver localhost:3000" p7 n7 
 
-<img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/686f2fad-1f1d-44b2-9cd8-ed80cc25ce4d" />
-    
-- With a server: 
-    - Run you executable with the command:
-            ``` ros2 run --prefix "gdbserver localhost:3000" pkg_name executable_name ```
-            Example:
-
-            ros2 run --prefix "gdbserver localhost:3000" p7 n7 
-    -   Choose the "(Launch) ros2 debugger" configuration and click the green play button.
+4. Choose the "(Launch) ros2 debugger" configuration and click the green play button.
             <img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/7df0c6b9-790a-42e5-a97a-a66c473557f9" />
 
 **------------------- Debugger is running------------------------**
@@ -219,7 +211,32 @@ c_node = Node (
 
 **------------------- Debugger is running------------------------**
 
+### VScode launch without server:(Launch without server) ros2 debugger
 
+1. Change the value of "program": to "$program_path" (path to your executable) in the launch.json file.
+Example:
+- "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
+
+**To launch your ros2 project without a server, you have 1 option: [executing a single node]**
+
+#### Executing single node
+
+1. Build your project with debug options.
+```
+colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
+```
+
+2. Source your project
+```
+. ./install/local_setup.bash
+``` 
+
+3. Choose the "(Launch without server) ros2 debugger" configuration and click the green play button.
+
+<img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/686f2fad-1f1d-44b2-9cd8-ed80cc25ce4d" />
+    
+
+**------------------- Debugger is running------------------------**
 
 
 ## Manual setup using gdb directly on terminal
