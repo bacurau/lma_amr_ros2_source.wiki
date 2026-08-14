@@ -1,83 +1,31 @@
 This page will teach you how to setup a debugger for ros2.
 
-
-1. Build your project with debug options. Skip this if you have already built and wants to attach debugger to a running process.
-```
-colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
-```
-
-2. Source your project
-```
-. ./install/local_setup.bash
-```
+**First of all, install gdb and gdbserver packages.**
 
 
-3. Find the path of the executable you want to debug. The pattern is: __"$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".__ Example: /home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7. You need to pass the full path.
+## Setup with Vscode
 
-
-You can debug using [gdb directly on terminal](#manual-setup-using-gdb-directly-on-terminal) or using the [vscode interface](#manual-setup-using-gdb-with-vscode-interface).
-
-
-
-## Manual setup using gdb directly on terminal
-> [!TIP]
-> Good tutorials for gdb can be found in https://juraph.com/miscellaneous/ros2_and_gdb/ and https://beej.us/guide/bggdb/.
-
-
-
-After the basic setup you have 2 options: to [launch a ros2 executable with the debugger](#gdb-terminallaunch) or to [attach the debugger to a already running process](#gdb-terminalattach).
-
-
-### Gdb terminal:launch
-
-4. Run the command:
-```
-gdb -tui $program_path
-```
-Example: gdb -tui /home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7
-
-**------------------- Debugger is running------------------------**
-
-### Gdb terminal:attach
-
-4. Find the $pid of the process.
-```
-ps -ef | grep $package_name/$name_of_executable
-```
-Example: ps -ef | grep p7/n7
-
-<img width="1096" height="57" alt="image" src="https://github.com/user-attachments/assets/23d11968-f466-4118-bc78-b47b6c1b52c2" />
-
-In this case, the $pid would be _503640_. That is, the pid of the $program_path we found earlier.
-
-
-5. Attach the gdb debugger to the process. You need "sudo" to attach to a running process.
-```
-sudo gdb -tui --pid="$choosen_pid"
-```
-Example: sudo gdb -tui --pid=503640
-
-**------------------- Debugger is running------------------------**
-
-> [!NOTE]
-> The "-tui" option is used to show to the user the code being debugged directly in the terminal window. Remove this option if you don't need to see the code.
-
-
-## Manual setup using gdb with vscode interface
-4. Download the vscode debugger extension (every language has their extensions). Should appear as a little bug in vscode:
+1. Download the vscode debugger extension (every language has their extensions). Should appear as a little bug in vscode:
 <img width="51" height="48" alt="image" src="https://github.com/user-attachments/assets/18900d31-423b-4a70-90f8-5c2ee4a185b1" />
 
 
-5. Create a folder called .vscode at the root of the place you opened vscode.
+2. Create a folder called .vscode at the root of the place you opened vscode.
 Example:
 - ``` code debug ```: debug is the root folder
 
 <img width="306" height="80" alt="image" src="https://github.com/user-attachments/assets/a08f8191-b84d-4a57-a6c4-3cd6d5523633" />
 
 
-6. Create a launch.json file and use the complete or minimal version. The complete version has additional commands to make it prettier.
+3. Create a launch.json file inside of the .vscode folder you just created.
 > [!IMPORTANT]  
 > The name of the file needs to be launch.json and it has be inside of the __.vscode__ folder.
+
+4. The bellow json file has 3 configurations:
+
+- Attach: attach the debugger to a running ros2 node.
+- Launch: launch a ros2 node with the debugger.
+- Launch without server: **TO DO**
+
 
 Complete version:
 ```
@@ -162,50 +110,29 @@ Complete version:
 
 ```
 
-Minimal version:
-```
-{
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "(Attach) ros2 debugger",
-            "type": "cppdbg",
-            "request": "attach",
-            "program": "program",
-            "MIMode": "gdb",
-            "processId": "pid",
-            "useExtendedRemote": false
-        },
-        
-        {
-            "name": "(Launch) ros2 debugger",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "program",
-            "stopAtEntry": true,         
-            "cwd": "/",
-            "miDebuggerServerAddress": "localhost:3000",
-            "externalConsole": false,
-            "MIMode": "gdb"
-        }, 
-        {
-            "name": "(Launch without server) ros2 debugger",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "program",
-            "stopAtEntry": true,         
-            "cwd": "/",
-            "externalConsole": false,
-            "MIMode": "gdb"
-        }
-    ]
-}
 
-```
+5. Find the path of the executable you want to debug and write it the variable "program". The pattern is: __"$path_to_your_ros2_project/install/$package_name/lib/$package_name/$executable_name".__ Example: /home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7. You need to pass the full path. You can insert the value in the program variable for the 3 configurations.
+
+- To use the attach configuration, go to [Go to VSCode ROS2 debugger](#vscode-attach-attach-ros2-debugger).
+- To use launch and launch without servers configuration, go to [VSCode launch debugger](#vscode-launch-launch-ros2-debugger-or-launch-without-server-ros2-debugger).
+
 
 ### Vscode attach: (Attach) ros2 debugger
 
-7. Find the $pid of the process.
+1. Build your project with debug options.
+```
+colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
+```
+
+2. Source your project
+```
+. ./install/local_setup.bash
+``` 
+
+3. Run your project.
+
+
+4. Find the $pid of the process.
 ```
 ps -ef | grep $package_name/$name_of_executable
 ```
@@ -215,13 +142,13 @@ Example: ps -ef | grep p7/n7
 
 In this case, the $pid would be _503640_. That is, the pid of the $program_path we found earlier.
 
-8. Change the value of "program": to "$program_path" and "processId": to $pid in the "(Attach) ros2 debugger" configuration in launch.json file.
+5. Change the value of "program": to "$program_path" and "processId": to $pid in the "(Attach) ros2 debugger" configuration in launch.json file.
 Example:
 - "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
 - "processId": "330657"
 
 
-9. Click on the debugger extension, choose the attach launcher ((Attach) ros2 debugger) and click on the green play button.
+6. Click on the debugger extension, choose the attach launcher ((Attach) ros2 debugger) and click on the green play button.
 <img width="493" height="326" alt="image" src="https://github.com/user-attachments/assets/031407bd-b72c-41e2-acd4-c29c8d52d9d7" /> 
 
 > [!NOTE] 
@@ -233,7 +160,7 @@ Example:
 
 ### Vscode launch: (Launch) ros2 debugger or (Launch without server) ros2 debugger
 
-7. Change the value of "program": to "$program_path" (path to your executable) in the launch.json file. For single executable without gdb server change the "(Launch) ros2 debugger" configuration. To use a gdb server or if you are using launch file change the  "(Launch without server) ros2 debugger" configuration.
+1. Change the value of "program": to "$program_path" (path to your executable) in the launch.json file. For single executable without gdb server change the "(Launch) ros2 debugger" configuration. To use a gdb server or if you are using launch file change the  "(Launch without server) ros2 debugger" configuration.
 Example:
 - "program": "/home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7"
 
@@ -242,21 +169,30 @@ Example:
 
 #### Executing single node
 
-You have two options to execute a single node.
+1. Build your project with debug options.
+```
+colcon build --cmake-args "-DCMAKE_BUILD_TYPE=Debug"
+```
 
-8.a Without a server: Choose the "(Launch without server) ros2 debugger" configuration and click the green play button.
+2. Source your project
+```
+. ./install/local_setup.bash
+``` 
+
+You have two options to execute a single node.
+    
+- Without a server: Choose the "(Launch without server) ros2 debugger" configuration and click the green play button.
 
 <img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/686f2fad-1f1d-44b2-9cd8-ed80cc25ce4d" />
+    
+- With a server: 
+    - Run you executable with the command:
+            ``` ros2 run --prefix "gdbserver localhost:3000" pkg_name executable_name ```
+            Example:
 
-
-8.b With a server:
-8.b.1 Run you executable with the command:
-``` ros2 run --prefix "gdbserver localhost:3000" pkg_name executable_name ```
-Example:
-
-ros2 run --prefix "gdbserver localhost:3000" p7 n7 
-8.b.2 Choose the "(Launch) ros2 debugger" configuration and click the green play button.
-<img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/7df0c6b9-790a-42e5-a97a-a66c473557f9" />
+            ros2 run --prefix "gdbserver localhost:3000" p7 n7 
+    -   Choose the "(Launch) ros2 debugger" configuration and click the green play button.
+            <img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/7df0c6b9-790a-42e5-a97a-a66c473557f9" />
 
 **------------------- Debugger is running------------------------**
 
@@ -264,8 +200,8 @@ ros2 run --prefix "gdbserver localhost:3000" p7 n7
 
 A gdb server is needed when running a ros2 launch file. Therefore, the following changes are necessary
 
-8. Open the ros2 launch file which contains the node you want to debug.
-9. Add the parameter "prefix" with the value "gdbserver localhost:3000". Example with a python file:
+1. Open the ros2 launch file which contains the node you want to debug.
+2. Add the parameter "prefix" with the value "gdbserver localhost:3000". Example with a python file:
 ```
 c_node = Node (
         prefix='gdbserver localhost:3000',
@@ -276,12 +212,60 @@ c_node = Node (
         name='n5_de_fora',
  )
 ```
-10. Launch your ros2 project ``` ros2 launch pkg_name ros2_launcher_name ```
-11. Enter the debug extension, choose the configuration "(Launch) ros2 debugger" and click on the green play button.
+3. Launch your ros2 project ``` ros2 launch pkg_name ros2_launcher_name ```
+4. Enter the debug extension, choose the configuration "(Launch) ros2 debugger" and click on the green play button.
 
 <img width="500" height="204" alt="image" src="https://github.com/user-attachments/assets/a6fc3020-dc73-46b9-a148-33e266e81ca6" />
 
 **------------------- Debugger is running------------------------**
+
+
+
+
+## Manual setup using gdb directly on terminal
+> [!TIP]
+> Good tutorials for gdb can be found in https://juraph.com/miscellaneous/ros2_and_gdb/ and https://beej.us/guide/bggdb/.
+
+
+
+After the basic setup you have 2 options: to [launch a ros2 executable with the debugger](#gdb-terminallaunch) or to [attach the debugger to a already running process](#gdb-terminalattach).
+
+
+### Gdb terminal:launch
+
+4. Run the command:
+```
+gdb -tui $program_path
+```
+Example: gdb -tui /home/ivan/Documents/MestradoComBacurau/Robo/EstudoRos/debug/install/p7/lib/p7/n7
+
+**------------------- Debugger is running------------------------**
+
+### Gdb terminal:attach
+
+4. Find the $pid of the process.
+```
+ps -ef | grep $package_name/$name_of_executable
+```
+Example: ps -ef | grep p7/n7
+
+<img width="1096" height="57" alt="image" src="https://github.com/user-attachments/assets/23d11968-f466-4118-bc78-b47b6c1b52c2" />
+
+In this case, the $pid would be _503640_. That is, the pid of the $program_path we found earlier.
+
+
+5. Attach the gdb debugger to the process. You need "sudo" to attach to a running process.
+```
+sudo gdb -tui --pid="$choosen_pid"
+```
+Example: sudo gdb -tui --pid=503640
+
+**------------------- Debugger is running------------------------**
+
+> [!NOTE]
+> The "-tui" option is used to show to the user the code being debugged directly in the terminal window. Remove this option if you don't need to see the code.
+
+
 
 ## Troubleshooting
 ### Code not showing on the gdb terminal
@@ -314,3 +298,9 @@ del $number_of_the_breakpoint
 
 
 
+
+
+
+
+
+You can debug using [gdb directly on terminal](#manual-setup-using-gdb-directly-on-terminal) or using the [vscode interface](#manual-setup-using-gdb-with-vscode-interface).
