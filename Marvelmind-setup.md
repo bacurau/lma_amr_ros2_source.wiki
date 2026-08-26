@@ -99,4 +99,12 @@ Now that you have download the dashboard, updated the firmware and setup the bea
 - [architectures_comparison.pdf](https://github.com/user-attachments/files/30709128/architectures_comparison.pdf)
 - [marvelmind_navigation_system_manual.pdf](https://github.com/user-attachments/files/30709132/marvelmind_navigation_system_manual.pdf)
 
+# Troubleshooting
+
+- **./dashboard_x86: error while loading shared libraries: libgdk-x11-2.0.so.0: cannot open shared object file: No such file or directory**.
+
+    **Solution** which has worked in a ubuntu 24 system:
+    ```
+    sudo apt install libgtk2.0-0
+    ```
 
