@@ -107,4 +107,8 @@ Now that you have download the dashboard, updated the firmware and setup the bea
     ```
     sudo apt install libgtk2.0-0
     ```
+- If you are having issues with adding your user to dialout group, give temporary permissions with chmod (https://superuser.com/questions/295591/what-is-the-meaning-of-chmod-666). **Your device port might be different.**
+```
+chmod 0666 /dev/ttyACM0
+```
 
