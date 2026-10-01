@@ -21,6 +21,8 @@
 
 - ## [Backups](Backups)
 
+- ## [Get freertos statistics](Get-freertos-statistics)
+
 
 
 
