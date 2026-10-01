@@ -1,0 +1,1 @@
+To understand how to get statistics about your program in STM32CubeIDE, such as cpu load and stack, access the link https://www.st.com/resource/en/user_manual/um2609-stm32cubeide-user-guide-stmicroelectronics.pdf and navigate to **3.4.2 FreeRTOS**, in page 220. 
