@@ -19,6 +19,8 @@
 
 - ## [How to setup the debugger](Debugger)
 
+- ## [Simulation troubleshooting](Simulation-Troubleshooting)
+
 - ## [Backups](Backups)
 
 - ## [Get freertos statistics](Get-freertos-statistics)
